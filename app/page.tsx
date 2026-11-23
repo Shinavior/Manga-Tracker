@@ -37,12 +37,7 @@ export default function LibraryPage() {
   const fetchSeries = useCallback(async () => {
     setIsLoading(true);
     try {
-      const params = new URLSearchParams();
-      if (selectedStatus !== 'all') params.set('status', selectedStatus);
-      if (search.trim()) params.set('q', search.trim());
-      params.set('sort', sort);
-
-      const res = await fetch(`/api/series?${params.toString()}`);
+      const res = await fetch('/api/series?limit=2000');
       const data = await res.json();
       if (res.ok) {
         setSeriesList(data.items || []);
@@ -52,7 +47,7 @@ export default function LibraryPage() {
     } finally {
       setIsLoading(false);
     }
-  }, [selectedStatus, search, sort]);
+  }, []);
 
   useEffect(() => {
     const checkAuthAndFetch = async () => {
@@ -154,13 +149,55 @@ export default function LibraryPage() {
     });
   };
 
-  // Filter by updates if active
+  // Filter & sort series for display
   const displayedSeries = React.useMemo(() => {
-    if (filterUpdatesOnly) {
-      return seriesList.filter((s) => s.hasUpdate);
+    let list = seriesList;
+
+    // Filter by search query (title or #tag)
+    if (search.trim()) {
+      const query = search.trim().toLowerCase();
+      const cleanTag = query.replace(/^#/, '');
+      list = list.filter((s) => {
+        const titleMatch =
+          (s.title || '').toLowerCase().includes(query) ||
+          (s.customTitle || '').toLowerCase().includes(query) ||
+          (s.autoTitle || '').toLowerCase().includes(query);
+        const tagMatch = s.tags && s.tags.some((t: string) => t.toLowerCase().includes(cleanTag));
+        return titleMatch || tagMatch;
+      });
     }
-    return seriesList;
-  }, [seriesList, filterUpdatesOnly]);
+
+    // Filter by status tab
+    if (selectedStatus !== 'all') {
+      list = list.filter((s) => s.status === selectedStatus);
+    }
+
+    // Filter by updates if active
+    if (filterUpdatesOnly) {
+      list = list.filter((s) => s.hasUpdate);
+    }
+
+    // Sort series
+    return [...list].sort((a, b) => {
+      if (sort === 'title') {
+        const titleA = (a.customTitle || a.autoTitle || a.title || '').toLowerCase();
+        const titleB = (b.customTitle || b.autoTitle || b.title || '').toLowerCase();
+        return titleA.localeCompare(titleB);
+      }
+      if (sort === 'created') {
+        const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+        const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+        return timeB - timeA;
+      }
+      if (sort === 'chapter') {
+        const chA = a.currentChapter?.number ?? 0;
+        const chB = b.currentChapter?.number ?? 0;
+        return chB - chA;
+      }
+      // default: updated
+      return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
+    });
+  }, [seriesList, search, selectedStatus, filterUpdatesOnly, sort]);
 
   // Select all displayed series
   const handleSelectAll = () => {

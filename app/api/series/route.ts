@@ -12,7 +12,8 @@ export async function GET(req: NextRequest) {
     const q = searchParams.get('q') || undefined;
     const sort = (searchParams.get('sort') as 'updated' | 'title' | 'chapter' | 'created') || 'updated';
     const order = (searchParams.get('order') as 'asc' | 'desc') || 'desc';
-    const limit = Math.min(parseInt(searchParams.get('limit') || '50', 10), 200);
+    const limitParam = searchParams.get('limit');
+    const limit = limitParam !== null ? Math.min(Math.max(parseInt(limitParam, 10) || 0, 0), 10000) : 1000;
     const offset = parseInt(searchParams.get('offset') || '0', 10);
 
     const status = statusParam ? statusParam.split(',').map((s) => s.trim()) : undefined;

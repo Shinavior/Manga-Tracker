@@ -209,6 +209,16 @@ export interface Translations {
   publishing: string;
   deleteConfirm: string;
   close: string;
+
+  // Series Copy & Auto Status
+  copySeriesLink: string;
+  linkCopied: string;
+  autoStatusSectionTitle: string;
+  autoStatusSectionDesc: string;
+  autoStatusOptionAuto: string;
+  autoStatusOptionAutoDesc: string;
+  autoStatusOptionManual: string;
+  autoStatusOptionManualDesc: string;
 }
 
 const translations: Record<Language, Translations> = {
@@ -416,6 +426,16 @@ const translations: Record<Language, Translations> = {
     publishing: 'กำลังเผยแพร่...',
     deleteConfirm: 'ยืนยันที่จะลบประกาศนี้หรือไม่?',
     close: 'ปิด',
+
+    // Series Copy & Auto Status
+    copySeriesLink: 'คัดลอกลิงก์เรื่องนี้',
+    linkCopied: 'คัดลอกลิงก์แล้ว!',
+    autoStatusSectionTitle: 'การเปลี่ยนสถานะการอ่าน',
+    autoStatusSectionDesc: 'เลือกว่าจะให้ระบบเปลี่ยนสถานะมังงะเป็น "กำลังอ่าน" โดยอัตโนมัติเมื่อกดอ่านหรือไม่',
+    autoStatusOptionAuto: 'เปลี่ยนสถานะเป็น "กำลังอ่าน" อัตโนมัติ',
+    autoStatusOptionAutoDesc: 'เมื่อกดปุ่ม "อ่านต่อ" หรือ "ตอนถัดไป" ระบบจะอัปเดตสถานะเป็นกำลังอ่านให้อัตโนมัติ',
+    autoStatusOptionManual: 'เปลี่ยนด้วยตนเองเท่านั้น (ไม่เปลี่ยนอัตโนมัติ)',
+    autoStatusOptionManualDesc: 'เมื่อกดปุ่มอ่าน ระบบจะเปิดหน้ามังงะให้อย่างเดียว โดยคงสถานะเดิมของเรื่องไว้เสมอ',
   },
   en: {
     // Navigation & Header
@@ -621,16 +641,28 @@ const translations: Record<Language, Translations> = {
     publishing: 'Publishing...',
     deleteConfirm: 'Are you sure you want to delete this announcement?',
     close: 'Close',
+
+    // Series Copy & Auto Status
+    copySeriesLink: 'Copy Series Link',
+    linkCopied: 'Link copied!',
+    autoStatusSectionTitle: 'Reading Status Transition',
+    autoStatusSectionDesc: 'Choose whether to automatically transition status to "Reading" when opening chapters',
+    autoStatusOptionAuto: 'Automatic Transition (Switch to Reading)',
+    autoStatusOptionAutoDesc: 'Clicking "Continue" or "Next Chapter" automatically changes status to "Reading"',
+    autoStatusOptionManual: 'Manual Only (Never change automatically)',
+    autoStatusOptionManualDesc: 'Opening chapters opens the link without altering the current status',
   },
 };
 
 interface PreferencesContextType {
   language: Language;
   theme: Theme;
+  autoUpdateStatus: boolean;
   toggleLanguage: () => void;
   toggleTheme: () => void;
   setLanguage: (lang: Language) => void;
   setTheme: (theme: Theme) => void;
+  setAutoUpdateStatus: (val: boolean) => void;
   t: (key: keyof Translations, params?: Record<string, string | number>) => string;
 }
 
@@ -639,6 +671,7 @@ const PreferencesContext = createContext<PreferencesContextType | undefined>(und
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>('th');
   const [theme, setThemeState] = useState<Theme>('dark');
+  const [autoUpdateStatus, setAutoUpdateStatusState] = useState<boolean>(true);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -656,11 +689,23 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
       } else {
         applyTheme('dark');
       }
+
+      const savedAutoStatus = localStorage.getItem('manga_tracker_auto_status');
+      if (savedAutoStatus !== null) {
+        setAutoUpdateStatusState(savedAutoStatus !== 'false');
+      }
     } catch {
       applyTheme('dark');
     }
     setMounted(true);
   }, []);
+
+  const setAutoUpdateStatus = (val: boolean) => {
+    setAutoUpdateStatusState(val);
+    try {
+      localStorage.setItem('manga_tracker_auto_status', val ? 'true' : 'false');
+    } catch {}
+  };
 
   const applyTheme = (newTheme: Theme) => {
     if (typeof document !== 'undefined') {
@@ -712,10 +757,12 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
       value={{
         language,
         theme,
+        autoUpdateStatus,
         toggleLanguage,
         toggleTheme,
         setLanguage,
         setTheme,
+        setAutoUpdateStatus,
         t,
       }}
     >

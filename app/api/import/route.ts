@@ -42,38 +42,40 @@ export async function POST(req: NextRequest) {
         }
       } else {
         // Parse as JSON
+        let parsedJson: any;
         try {
-          const parsedJson = JSON.parse(fileContent);
-          // Check if it's a direct MangaTracker backup file (has version and series array)
-          if (parsedJson.version && Array.isArray(parsedJson.series)) {
-            const backupResult = await DataStore.restoreBackup(auth.userId, parsedJson, isDryRun);
-            return NextResponse.json({
-              success: true,
-              ...backupResult,
-            });
-          }
-
-          if (Array.isArray(parsedJson)) {
-            itemsToImport.push(...parsedJson);
-          } else if (parsedJson.series && Array.isArray(parsedJson.series)) {
-            for (const s of parsedJson.series) {
-              const currentUrl = s.currentChapter?.url || (s.chapters && s.chapters[0]?.url);
-              if (currentUrl) {
-                itemsToImport.push({
-                  url: currentUrl,
-                  customTitle: s.customTitle || s.autoTitle,
-                  tags: s.tags,
-                });
-              }
-            }
-          } else if (parsedJson.items && Array.isArray(parsedJson.items)) {
-            itemsToImport.push(...parsedJson.items);
-          }
+          parsedJson = JSON.parse(fileContent);
         } catch {
           return NextResponse.json(
             { error: { code: 'INVALID_JSON', message: 'Could not parse uploaded JSON file' } },
             { status: 400 }
           );
+        }
+
+        // Check if it's a direct MangaTracker backup file (has version and series array)
+        if (parsedJson.version && Array.isArray(parsedJson.series)) {
+          const backupResult = await DataStore.restoreBackup(auth.userId, parsedJson, isDryRun);
+          return NextResponse.json({
+            success: true,
+            ...backupResult,
+          });
+        }
+
+        if (Array.isArray(parsedJson)) {
+          itemsToImport.push(...parsedJson);
+        } else if (parsedJson.series && Array.isArray(parsedJson.series)) {
+          for (const s of parsedJson.series) {
+            const currentUrl = s.currentChapter?.url || (s.chapters && s.chapters[0]?.url);
+            if (currentUrl) {
+              itemsToImport.push({
+                url: currentUrl,
+                customTitle: s.customTitle || s.autoTitle,
+                tags: s.tags,
+              });
+            }
+          }
+        } else if (parsedJson.items && Array.isArray(parsedJson.items)) {
+          itemsToImport.push(...parsedJson.items);
         }
       }
     } else {

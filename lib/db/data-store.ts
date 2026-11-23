@@ -213,7 +213,7 @@ export class DataStore {
       q,
       sort = 'updated',
       order = 'desc',
-      limit = 50,
+      limit = 1000,
       offset = 0,
     } = options;
 
@@ -258,7 +258,7 @@ export class DataStore {
         }
 
         const total = filtered.length;
-        const sliced = filtered.slice(offset, offset + limit);
+        const sliced = limit > 0 ? filtered.slice(offset, offset + limit) : filtered.slice(offset);
 
         const currentChapterIds = sliced.map((s) => s.currentChapterId).filter(Boolean) as string[];
         const chapterMap = new Map<string, ChapterRecord>();
@@ -328,7 +328,7 @@ export class DataStore {
       return order === 'desc' ? -cmp : cmp;
     });
 
-    const sliced = all.slice(offset, offset + limit);
+    const sliced = limit > 0 ? all.slice(offset, offset + limit) : all.slice(offset);
     const items = sliced.map((s) => ({
       ...s,
       currentChapter: s.currentChapterId ? chaptersDb.get(s.currentChapterId) : undefined,
@@ -1699,6 +1699,14 @@ export class DataStore {
   ): any {
     if (db) {
       return (async () => {
+        if (!dryRun) {
+          // Ensure user exists before inserting foreign key references
+          await db
+            .insert(schema.users)
+            .values({ id: userId, email: `${userId}@local.dev` })
+            .onConflictDoNothing();
+        }
+
         const preview: Array<{
           url: string;
           seriesKey: string;
@@ -1723,7 +1731,9 @@ export class DataStore {
             existingSeriesCount++;
           }
 
-          const incomingChapters = s.chapters || [];
+          const incomingChapters = (s.chapters && s.chapters.length > 0)
+            ? s.chapters
+            : (s.currentChapter ? [s.currentChapter] : []);
           const currentCh = incomingChapters.find((c) => c.isCurrent) || incomingChapters[0];
 
           preview.push({
@@ -1738,7 +1748,7 @@ export class DataStore {
           });
 
           if (!dryRun) {
-            const targetSeriesId = existing?.id || s.id || randomUUID();
+            const targetSeriesId = existing?.id || randomUUID();
             const targetSeriesValues = {
               id: targetSeriesId,
               userId,
@@ -1784,7 +1794,7 @@ export class DataStore {
                 .limit(1);
 
               const existingCh = existingRows[0];
-              const chId = existingCh?.id || ch.id || randomUUID();
+              const chId = existingCh?.id || randomUUID();
 
               const chValues = {
                 id: chId,
@@ -1881,7 +1891,9 @@ export class DataStore {
         existingSeriesCount++;
       }
 
-      const incomingChapters = s.chapters || [];
+      const incomingChapters = (s.chapters && s.chapters.length > 0)
+        ? s.chapters
+        : (s.currentChapter ? [s.currentChapter] : []);
       const currentCh = incomingChapters.find((c) => c.isCurrent) || incomingChapters[0];
 
       preview.push({
@@ -1894,7 +1906,7 @@ export class DataStore {
       });
 
       if (!dryRun) {
-        const targetSeriesId = existing?.id || s.id || randomUUID();
+        const targetSeriesId = existing?.id || randomUUID();
         const targetSeries: SeriesRecord = {
           id: targetSeriesId,
           userId,
@@ -1928,7 +1940,7 @@ export class DataStore {
             }
           }
 
-          const chId = existingCh?.id || ch.id || randomUUID();
+          const chId = existingCh?.id || randomUUID();
           const chRecord: ChapterRecord = {
             id: chId,
             seriesId: targetSeriesId,

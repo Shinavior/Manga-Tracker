@@ -15,6 +15,7 @@ import {
   Sparkles,
   CheckSquare,
   Square,
+  Copy,
 } from 'lucide-react';
 import { STATUS_CONFIG } from './filter-bar';
 import { usePreferences } from '@/lib/preferences-context';
@@ -40,6 +41,7 @@ export interface SeriesCardData {
     savedAt: string;
   } | null;
   updatedAt: string;
+  createdAt?: string;
 }
 
 interface SeriesCardProps {
@@ -76,8 +78,9 @@ export function SeriesCard({
   isSelected,
   onToggleSelect,
 }: SeriesCardProps) {
-  const { t } = usePreferences();
+  const { t, autoUpdateStatus } = usePreferences();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [titleDraft, setTitleDraft] = useState(series.title);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -170,21 +173,46 @@ export function SeriesCard({
     }
   };
 
+  const handleCopyLink = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    let seriesUrl = '';
+    if (series.seriesKey) {
+      let raw = series.seriesKey.replace('/{ch}', '').replace('{ch}', '');
+      if (!raw.startsWith('http://') && !raw.startsWith('https://')) {
+        raw = `https://${raw}`;
+      }
+      seriesUrl = raw;
+    } else if (series.currentChapter?.url) {
+      seriesUrl = series.currentChapter.url;
+    }
+
+    if (seriesUrl) {
+      navigator.clipboard.writeText(seriesUrl);
+      setIsCopied(true);
+      setTimeout(() => {
+        setIsCopied(false);
+        setIsMenuOpen(false);
+      }, 1500);
+    }
+  };
+
   const handleContinue = async () => {
     if (!series.currentChapter?.url) return;
 
     window.open(series.currentChapter.url, '_blank', 'noopener,noreferrer');
 
-    try {
-      const res = await fetch(`/api/series/${series.id}/read`, { method: 'POST' });
-      if (res.ok) {
-        onUpdate({
-          ...series,
-          status: 'reading',
-        });
+    if (autoUpdateStatus) {
+      try {
+        const res = await fetch(`/api/series/${series.id}/read`, { method: 'POST' });
+        if (res.ok) {
+          onUpdate({
+            ...series,
+            status: 'reading',
+          });
+        }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
     }
   };
 
@@ -198,6 +226,19 @@ export function SeriesCard({
 
     if (series.nextChapterUrl && isCachedValid) {
       window.open(series.nextChapterUrl, '_blank', 'noopener,noreferrer');
+      if (autoUpdateStatus && series.status !== 'reading') {
+        try {
+          const res = await fetch(`/api/series/${series.id}/read`, { method: 'POST' });
+          if (res.ok) {
+            onUpdate({
+              ...series,
+              status: 'reading',
+            });
+          }
+        } catch {
+          // ignore
+        }
+      }
       return;
     }
 
@@ -213,8 +254,12 @@ export function SeriesCard({
           ...series,
           nextChapterUrl: data.url,
           hasUpdate: true,
+          ...(autoUpdateStatus ? { status: 'reading' } : {}),
         });
         window.open(data.url, '_blank', 'noopener,noreferrer');
+        if (autoUpdateStatus) {
+          fetch(`/api/series/${series.id}/read`, { method: 'POST' }).catch(() => {});
+        }
       } else {
         onUpdate({
           ...series,
@@ -397,6 +442,23 @@ export function SeriesCard({
                         />
                         <div className="absolute right-0 top-full z-30 mt-1 w-48 max-h-[85vh] overflow-y-auto rounded-xl border border-border bg-card p-1.5 shadow-2xl backdrop-blur-xl animate-in fade-in zoom-in-95 duration-100 divide-y divide-border/60">
                           <div className="py-1">
+                            <button
+                              onClick={handleCopyLink}
+                              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs text-foreground hover:bg-card-hover cursor-pointer"
+                            >
+                              {isCopied ? (
+                                <>
+                                  <Check className="h-3.5 w-3.5 text-emerald-500" />
+                                  <span className="text-emerald-500 font-medium">{t('linkCopied')}</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="h-3.5 w-3.5 text-muted-foreground" />
+                                  <span>{t('copySeriesLink')}</span>
+                                </>
+                              )}
+                            </button>
+
                             <button
                               onClick={() => {
                                 setIsMenuOpen(false);

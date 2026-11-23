@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { BookOpen, Check } from 'lucide-react';
 import { usePreferences } from '@/lib/preferences-context';
 
 interface ApiTokenItem {
@@ -30,7 +31,7 @@ interface ImportPreviewData {
 }
 
 export default function SettingsPage() {
-  const { t } = usePreferences();
+  const { t, autoUpdateStatus, setAutoUpdateStatus } = usePreferences();
   const [tokens, setTokens] = useState<ApiTokenItem[]>([]);
   const [loadingTokens, setLoadingTokens] = useState(true);
   const [newTokenName, setNewTokenName] = useState('');
@@ -309,6 +310,63 @@ export default function SettingsPage() {
           {t('backToLibrary')}
         </Link>
       </div>
+
+      {/* Reading Status Transition Setting */}
+      <section className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-4">
+        <div>
+          <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
+            <BookOpen className="w-5 h-5 text-indigo-500" />
+            {t('autoStatusSectionTitle')}
+          </h2>
+          <p className="text-xs text-muted-foreground mt-1">
+            {t('autoStatusSectionDesc')}
+          </p>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-3 pt-1">
+          {/* Option: Auto */}
+          <button
+            type="button"
+            onClick={() => setAutoUpdateStatus(true)}
+            className={`flex flex-col text-left p-4 rounded-xl border transition-all cursor-pointer ${
+              autoUpdateStatus
+                ? 'border-indigo-500 bg-indigo-500/10 ring-1 ring-indigo-500'
+                : 'border-border bg-background hover:bg-card-hover'
+            }`}
+          >
+            <div className="flex items-center justify-between w-full">
+              <span className="text-sm font-semibold text-foreground flex items-center gap-2">
+                <span>⚡</span> {t('autoStatusOptionAuto')}
+              </span>
+              {autoUpdateStatus && <Check className="w-4 h-4 text-indigo-500 shrink-0" />}
+            </div>
+            <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+              {t('autoStatusOptionAutoDesc')}
+            </p>
+          </button>
+
+          {/* Option: Manual */}
+          <button
+            type="button"
+            onClick={() => setAutoUpdateStatus(false)}
+            className={`flex flex-col text-left p-4 rounded-xl border transition-all cursor-pointer ${
+              !autoUpdateStatus
+                ? 'border-indigo-500 bg-indigo-500/10 ring-1 ring-indigo-500'
+                : 'border-border bg-background hover:bg-card-hover'
+            }`}
+          >
+            <div className="flex items-center justify-between w-full">
+              <span className="text-sm font-semibold text-foreground flex items-center gap-2">
+                <span>✋</span> {t('autoStatusOptionManual')}
+              </span>
+              {!autoUpdateStatus && <Check className="w-4 h-4 text-indigo-500 shrink-0" />}
+            </div>
+            <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+              {t('autoStatusOptionManualDesc')}
+            </p>
+          </button>
+        </div>
+      </section>
 
       {/* 1. Backup, Restore & Bookmarks Import */}
       <section className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-6">
