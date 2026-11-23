@@ -1692,6 +1692,7 @@ export class DataStore {
       series: Array<
         SeriesRecord & {
           chapters?: ChapterRecord[];
+          currentChapter?: ChapterRecord | null;
         }
       >;
     },
