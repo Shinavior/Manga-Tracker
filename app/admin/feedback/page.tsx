@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import { Loader2, ExternalLink } from 'lucide-react';
@@ -112,7 +112,7 @@ export default function AdminFeedbackPage() {
                         f.type === 'bug'
                           ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20'
                           : f.type === 'feature'
-                          ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20'
+                          ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20'
                           : 'bg-muted text-muted-foreground border-border'
                       }`}
                     >
@@ -126,7 +126,7 @@ export default function AdminFeedbackPage() {
                         href={f.screenshotUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] text-indigo-500 hover:underline mt-1"
+                        className="inline-flex items-center gap-1 text-[11px] text-rose-500 hover:underline mt-1"
                       >
                         <span>View Attached Screenshot</span>
                         <ExternalLink className="h-3 w-3" />
@@ -149,7 +149,7 @@ export default function AdminFeedbackPage() {
                           ? 'bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400'
                           : f.status === 'wontfix'
                           ? 'bg-muted border-border text-muted-foreground'
-                          : 'bg-indigo-500/10 border-indigo-500/30 text-indigo-600 dark:text-indigo-400'
+                          : 'bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400'
                       }`}
                     >
                       <option value="open">Open</option>

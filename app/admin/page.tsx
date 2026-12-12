@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -13,7 +13,6 @@ import {
   Loader2,
   TrendingUp,
   Clock,
-  Sparkles,
   ShieldAlert,
 } from 'lucide-react';
 import { AdminNav } from '@/components/admin/admin-nav';
@@ -89,7 +88,7 @@ export default function AdminOverviewPage() {
         </div>
       ) : loading ? (
         <div className="flex flex-col items-center justify-center py-24 text-muted-foreground text-xs gap-3">
-          <Loader2 className="h-6 w-6 animate-spin text-indigo-500" />
+          <Loader2 className="h-6 w-6 animate-spin text-rose-500" />
           <span>Aggregating system statistics...</span>
         </div>
       ) : data ? (
@@ -99,7 +98,7 @@ export default function AdminOverviewPage() {
             <div className="p-5 rounded-2xl border border-border bg-card shadow-xs space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-muted-foreground">Total Users</span>
-                <div className="h-8 w-8 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
+                <div className="h-8 w-8 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center">
                   <Users className="h-4 w-4" />
                 </div>
               </div>
@@ -176,57 +175,31 @@ export default function AdminOverviewPage() {
             </div>
           </div>
 
-          {/* Vercel Web Analytics Highlight Card */}
-          <div className="p-6 rounded-2xl border border-indigo-500/20 bg-gradient-to-br from-indigo-500/5 via-card to-card shadow-xs space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20">
-                  <TrendingUp className="h-5 w-5" />
-                </div>
-                <div>
-                  <h2 className="text-sm font-bold text-foreground flex items-center gap-2">
-                    <span>Web Traffic & Visitor Analytics</span>
-                    <span className="px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 text-[10px] font-semibold">
-                      Live Tracking
-                    </span>
-                  </h2>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    Real-time visitor counts, pageviews, referrers, and device metrics powered by Vercel Analytics.
-                  </p>
-                </div>
+          {/* Vercel Web Analytics */}
+          <div className="p-5 rounded-2xl border border-border bg-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 flex items-center justify-center">
+                <TrendingUp className="h-5 w-5" />
               </div>
-
-              <a
-                href="https://vercel.com/analytics"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer self-start sm:self-auto"
-              >
-                <span>Open Vercel Dashboard</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 text-xs">
-              <div className="p-3 rounded-xl border border-border/60 bg-background/50">
-                <div className="font-semibold text-foreground">Traffic Tracking</div>
-                <div className="text-muted-foreground text-[11px] mt-1">
-                  Active in production via <code className="font-mono">@vercel/analytics</code> injected into root layout.
-                </div>
-              </div>
-              <div className="p-3 rounded-xl border border-border/60 bg-background/50">
-                <div className="font-semibold text-foreground">Privacy Friendly</div>
-                <div className="text-muted-foreground text-[11px] mt-1">
-                  GDPR & CCPA compliant without invasive cookie banners or personal tracking cookies.
-                </div>
-              </div>
-              <div className="p-3 rounded-xl border border-border/60 bg-background/50">
-                <div className="font-semibold text-foreground">Performance Metrics</div>
-                <div className="text-muted-foreground text-[11px] mt-1">
-                  Collects Core Web Vitals, speed index, and user latency across mobile and desktop.
-                </div>
+              <div>
+                <h2 className="text-sm font-bold text-foreground">
+                  Web Traffic &amp; Visitor Analytics
+                </h2>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Visitor counts, pageviews, and Core Web Vitals via <code className="font-mono">@vercel/analytics</code>.
+                </p>
               </div>
             </div>
+
+            <a
+              href="https://vercel.com/analytics"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition-colors cursor-pointer self-start sm:self-auto"
+            >
+              <span>Open Vercel Dashboard</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
           </div>
 
           {/* Breakdown Sections: Status & Sources */}
@@ -235,7 +208,7 @@ export default function AdminOverviewPage() {
             <div className="p-6 rounded-2xl border border-border bg-card shadow-xs space-y-4">
               <div className="flex items-center justify-between border-b border-border pb-3">
                 <div className="flex items-center gap-2">
-                  <Activity className="h-4 w-4 text-indigo-500" />
+                  <Activity className="h-4 w-4 text-rose-500" />
                   <h2 className="text-sm font-bold text-foreground">Manga Status Distribution</h2>
                 </div>
                 <span className="text-xs text-muted-foreground font-mono">{totalSeries} series</span>
@@ -243,7 +216,7 @@ export default function AdminOverviewPage() {
 
               <div className="space-y-3.5">
                 {[
-                  { key: 'reading', label: 'Reading', color: 'bg-indigo-500' },
+                  { key: 'reading', label: 'Reading', color: 'bg-rose-500' },
                   { key: 'unread', label: 'Unread', color: 'bg-blue-500' },
                   { key: 'read', label: 'Completed', color: 'bg-emerald-500' },
                   { key: 'paused', label: 'Paused', color: 'bg-amber-500' },
@@ -276,7 +249,7 @@ export default function AdminOverviewPage() {
             <div className="p-6 rounded-2xl border border-border bg-card shadow-xs space-y-4">
               <div className="flex items-center justify-between border-b border-border pb-3">
                 <div className="flex items-center gap-2">
-                  <Globe className="h-4 w-4 text-indigo-500" />
+                  <Globe className="h-4 w-4 text-rose-500" />
                   <h2 className="text-sm font-bold text-foreground">Top Sources & Adapters</h2>
                 </div>
                 <span className="text-xs text-muted-foreground font-mono">
@@ -298,7 +271,7 @@ export default function AdminOverviewPage() {
                         className="flex items-center justify-between p-3 rounded-xl border border-border/60 bg-background/50 hover:bg-card-hover transition-colors"
                       >
                         <div className="flex items-center gap-2.5">
-                          <div className="h-7 w-7 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-xs">
+                          <div className="h-7 w-7 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold text-xs">
                             {source.charAt(0).toUpperCase()}
                           </div>
                           <div>
@@ -326,7 +299,7 @@ export default function AdminOverviewPage() {
           <div className="p-6 rounded-2xl border border-border bg-card shadow-xs space-y-4">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">
-                <Clock className="h-4 w-4 text-indigo-500" />
+                <Clock className="h-4 w-4 text-rose-500" />
                 <h2 className="text-sm font-bold text-foreground">Recently Active Series</h2>
               </div>
               <span className="text-xs text-muted-foreground">Latest library modifications</span>

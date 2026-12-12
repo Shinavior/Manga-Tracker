@@ -17,9 +17,9 @@ const config: Config = {
         'card-hover': 'rgb(var(--card-hover) / <alpha-value>)',
         border: 'rgb(var(--border) / <alpha-value>)',
         primary: {
-          DEFAULT: '#4f46e5',
-          hover: '#4338ca',
-          light: '#6366f1',
+          DEFAULT: '#e11d48',
+          hover: '#be123c',
+          light: '#f43f5e',
         },
         accent: '#f59e0b',
         status: {

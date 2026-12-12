@@ -41,7 +41,7 @@ export function UndoToast({ toast, onUndo, onDismiss }: UndoToastProps) {
   if (!toast) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-border bg-card/95 p-3.5 shadow-2xl backdrop-blur-xl animate-in slide-in-from-bottom-5 duration-200">
+    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-border bg-card p-3.5 shadow-xl">
       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-500">
         <CheckCircle2 className="h-5 w-5" />
       </div>
@@ -60,7 +60,7 @@ export function UndoToast({ toast, onUndo, onDismiss }: UndoToastProps) {
 
       <button
         onClick={() => onUndo(toast.token)}
-        className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-500 shadow-xs transition-all cursor-pointer"
+        className="flex items-center gap-1.5 rounded-xl bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-500 transition-colors cursor-pointer"
       >
         <Undo2 className="h-3.5 w-3.5" />
         <span>Undo</span>

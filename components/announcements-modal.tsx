@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
 import {
@@ -177,7 +177,7 @@ export function AnnouncementsModal({
       case 'update':
         return {
           label: t('categoryUpdate'),
-          className: 'bg-indigo-500/10 text-indigo-500 border-indigo-500/20',
+          className: 'bg-rose-500/10 text-rose-500 border-rose-500/20',
         };
       case 'feature':
         return {
@@ -218,13 +218,13 @@ export function AnnouncementsModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 animate-in fade-in duration-200">
       <div className="relative flex flex-col w-full max-w-3xl max-h-[90vh] rounded-2xl sm:rounded-3xl border border-border bg-card shadow-2xl overflow-hidden text-foreground">
         
         {/* Modal Top Header */}
-        <div className="flex items-center justify-between border-b border-border/80 px-4 sm:px-6 py-4 bg-card/60 backdrop-blur-md">
+        <div className="flex items-center justify-between border-b border-border/80 px-4 sm:px-6 py-4 bg-card/60 ">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-500 shadow-xs">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-500 shadow-xs">
               <Bell className="h-5 w-5" />
             </div>
             <div>
@@ -233,7 +233,7 @@ export function AnnouncementsModal({
                   {t('announcements')}
                 </h2>
                 {isAdmin && (
-                  <span className="flex items-center gap-1 rounded-md bg-indigo-500/10 px-2 py-0.5 text-[10px] font-semibold text-indigo-500 border border-indigo-500/20">
+                  <span className="flex items-center gap-1 rounded-md bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold text-rose-500 border border-rose-500/20">
                     <ShieldCheck className="h-3 w-3" />
                     <span>{t('adminOnly')}</span>
                   </span>
@@ -250,7 +250,7 @@ export function AnnouncementsModal({
               <button
                 type="button"
                 onClick={() => setShowCreateForm(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>{t('newAnnouncement')}</span>
@@ -299,11 +299,11 @@ export function AnnouncementsModal({
           {isAdmin && showCreateForm && (
             <form
               onSubmit={handleCreateAnnouncement}
-              className="p-4 sm:p-5 rounded-2xl border border-indigo-500/30 bg-indigo-500/5 space-y-3.5 animate-in fade-in duration-200"
+              className="p-4 sm:p-5 rounded-2xl border border-rose-500/30 bg-rose-500/5 space-y-3.5 animate-in fade-in duration-200"
             >
-              <div className="flex items-center justify-between pb-1 border-b border-indigo-500/20">
+              <div className="flex items-center justify-between pb-1 border-b border-rose-500/20">
                 <span className="font-bold text-xs sm:text-sm text-foreground flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-indigo-500" />
+                  <ShieldCheck className="h-4 w-4 text-rose-500" />
                   <span>{t('newAnnouncement')}</span>
                 </span>
                 <button
@@ -330,7 +330,7 @@ export function AnnouncementsModal({
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder={isTh ? 'เช่น อัปเดตระบบ v0.2.0 หรือ วิธีใช้งาน...' : 'e.g. System Update v0.2.0...'}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:outline-hidden focus:ring-1 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:outline-hidden focus:ring-1 focus:ring-rose-500"
                     required
                   />
                 </div>
@@ -340,7 +340,7 @@ export function AnnouncementsModal({
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as any)}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:outline-hidden focus:ring-1 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:outline-hidden focus:ring-1 focus:ring-rose-500"
                   >
                     <option value="update">{t('categoryUpdate')}</option>
                     <option value="feature">{t('categoryFeature')}</option>
@@ -353,7 +353,7 @@ export function AnnouncementsModal({
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-medium text-foreground">{t('contentLabel')}</label>
-                  <span className="text-[10px] text-indigo-500 font-mono">
+                  <span className="text-[10px] text-rose-500 font-mono">
                     {isTh ? 'รองรับรูปภาพ: ![คำอธิบาย](URL รูป) และ **ตัวหนา**' : 'Supports: ![alt](image_url) and **bold**'}
                   </span>
                 </div>
@@ -362,7 +362,7 @@ export function AnnouncementsModal({
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
                   placeholder={isTh ? 'รายละเอียดประกาศ... สามารถแทรกรูปภาพได้ด้วย ![คำอธิบาย](https://...)' : 'Announcement notes... you can insert images via ![alt](https://...)'}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:outline-hidden focus:ring-1 focus:ring-indigo-500 leading-relaxed"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:outline-hidden focus:ring-1 focus:ring-rose-500 leading-relaxed"
                   required
                 />
               </div>
@@ -374,7 +374,7 @@ export function AnnouncementsModal({
                   value={linkUrl}
                   onChange={(e) => setLinkUrl(e.target.value)}
                   placeholder="https://demo-tracker.example.com/changelog"
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:outline-hidden focus:ring-1 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-card text-foreground focus:outline-hidden focus:ring-1 focus:ring-rose-500"
                 />
               </div>
 
@@ -384,10 +384,10 @@ export function AnnouncementsModal({
                     type="checkbox"
                     checked={isPinned}
                     onChange={(e) => setIsPinned(e.target.checked)}
-                    className="h-4 w-4 rounded border-border text-indigo-600 focus:ring-indigo-500 accent-indigo-600 cursor-pointer"
+                    className="h-4 w-4 rounded border-border text-rose-600 focus:ring-rose-500 accent-rose-600 cursor-pointer"
                   />
                   <span className="text-xs text-foreground font-medium flex items-center gap-1">
-                    <Pin className="h-3 w-3 text-indigo-500" />
+                    <Pin className="h-3 w-3 text-rose-500" />
                     <span>{t('pinPost')}</span>
                   </span>
                 </label>
@@ -403,7 +403,7 @@ export function AnnouncementsModal({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold text-white shadow-xs cursor-pointer disabled:opacity-50"
+                    className="px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-semibold text-white shadow-xs cursor-pointer disabled:opacity-50"
                   >
                     {submitting ? t('publishing') : t('publish')}
                   </button>
@@ -415,7 +415,7 @@ export function AnnouncementsModal({
           {/* Announcements List */}
           {loading ? (
             <div className="flex flex-col items-center justify-center py-16 text-muted-foreground text-xs gap-2">
-              <Loader2 className="h-5 w-5 animate-spin text-indigo-500" />
+              <Loader2 className="h-5 w-5 animate-spin text-rose-500" />
               <span>{isTh ? 'กำลังโหลดประกาศ...' : 'Loading announcements...'}</span>
             </div>
           ) : filteredAnnouncements.length === 0 ? (
@@ -432,7 +432,7 @@ export function AnnouncementsModal({
                     key={item.id}
                     className={`p-4 sm:p-5 rounded-2xl border transition-colors ${
                       item.isPinned
-                        ? 'border-indigo-500/30 bg-indigo-500/5 shadow-xs'
+                        ? 'border-rose-500/30 bg-rose-500/5 shadow-xs'
                         : 'border-border bg-card hover:border-border/80'
                     }`}
                   >
@@ -440,7 +440,7 @@ export function AnnouncementsModal({
                       <div className="space-y-1.5 flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
                           {item.isPinned && (
-                            <span className="flex items-center gap-1 rounded-md bg-indigo-500/10 px-2 py-0.5 text-[10px] font-bold text-indigo-500 border border-indigo-500/20">
+                            <span className="flex items-center gap-1 rounded-md bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold text-rose-500 border border-rose-500/20">
                               <Pin className="h-3 w-3" />
                               <span>{t('pinnedBadge')}</span>
                             </span>
@@ -483,7 +483,7 @@ export function AnnouncementsModal({
                           href={item.linkUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-500 hover:text-indigo-600 hover:underline"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-500 hover:text-rose-600 hover:underline"
                         >
                           <span>{isTh ? 'ดูรายละเอียดเพิ่มเติม' : 'Read more / documentation'}</span>
                           <ExternalLink className="h-3 w-3" />

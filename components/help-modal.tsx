@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import {
@@ -12,7 +12,6 @@ import {
   Download,
   Lightbulb,
   ExternalLink,
-  Sparkles,
   Layers,
   ArrowRight,
 } from 'lucide-react';
@@ -61,8 +60,8 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
         ? 'วางลิงก์ตอนที่กำลังอ่าน ระบบจะระบุเรื่องให้อัตโนมัติ'
         : 'Paste chapter URL, system auto-detects series and chapter',
       lead: isTh
-        ? 'เพียงคัดลอก URL ตอนจากเว็บไซต์มังงะใดก็ได้มาวางในช่องค้นหา ระบบอัจฉริยะจะสกัดชื่อเรื่องและหมายเลขตอนโดยอัตโนมัติ'
-        : 'Copy any manga chapter URL from your browser and paste it. Our smart resolver extracts title and chapter instantly.',
+        ? 'คัดลอก URL ตอนจากเว็บไซต์มังงะมาวางในช่องค้นหา ระบบจะดึงชื่อเรื่องและหมายเลขตอนให้อัตโนมัติ'
+        : 'Copy any manga chapter URL from your browser and paste it. The URL parser extracts the title and chapter number.',
       checkpoints: isTh
         ? [
             'รองรับทั้ง MangaDex และเว็บไซต์มังงะทั่วไปโดยตรง',
@@ -87,11 +86,11 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
       tabTitle: isTh ? '2 บันทึกตอนอ่าน' : '2 Track Reading',
       badge: isTh ? 'ขั้นตอน 2' : 'Step 2',
       title: isTh
-        ? 'จัดการสถานะและแทนที่ตอนอ่านใหม่อัตโนมัติ'
-        : 'Manage reading statuses & lossless auto-replacements',
+        ? 'จัดการสถานะและอัปเดตตอนอ่านล่าสุดอัตโนมัติ'
+        : 'Manage reading statuses & chapter history',
       lead: isTh
-        ? 'เมื่ออ่านตอนใหม่ ระบบจะอัปเดตตอนปัจจุบันให้ทันที พร้อมเก็บประวัติตอนเดิมไว้ในระบบกู้คืน ไม่เปลืองพื้นที่และไม่สับสน'
-        : 'When saving a new chapter, your current reading progress advances seamlessly while archiving older chapters for clean organization.',
+        ? 'เมื่ออ่านตอนใหม่ ระบบจะอัปเดตตอนปัจจุบันให้ทันที พร้อมเก็บประวัติตอนเดิมไว้ในถังขยะเผื่อกู้คืน'
+        : 'When saving a new chapter, your current reading progress updates immediately while archiving older chapters for recovery.',
       checkpoints: isTh
         ? [
             'ระบบสลับสถานะอัตโนมัติ (กำลังอ่าน, อ่านแล้ว, รอตอบรับ, หยุดพัก)',
@@ -119,8 +118,8 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
         ? 'ระบบสแกนหาตอนใหม่ ไม่พลาดทุกการอัปเดต'
         : 'Automated background scans for latest chapter releases',
       lead: isTh
-        ? 'Manga Tracker มีระบบตรวจเช็กตอนที่เพิ่งปล่อยใหม่อย่างชาญฉลาด พร้อมแจ้งเตือนด้วยป้ายกำกับตอนใหม่ทันทีที่หน้าแรก'
-        : 'Smart background workers periodically inspect supported hosts for new chapters, flagging updated series with bright badges.',
+        ? 'Manga Tracker ตรวจสอบตอนที่ปล่อยใหม่จากแหล่งที่รองรับ พร้อมแจ้งด้วยป้ายกำกับตอนใหม่ที่หน้าแรก'
+        : 'Background workers periodically check supported hosts for new chapters, flagging updated series with badges.',
       checkpoints: isTh
         ? [
             'กดปุ่ม "ตรวจหาตอนใหม่" ในวิดเจ็ตหน้าแรกเพื่อสแกนแบบเรียลไทม์',
@@ -175,18 +174,18 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative flex flex-col w-full max-w-5xl max-h-[92vh] rounded-2xl sm:rounded-3xl border border-border bg-card shadow-2xl overflow-hidden text-foreground">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60">
+      <div className="relative flex flex-col w-full max-w-5xl max-h-[92vh] rounded-2xl border border-border bg-card shadow-xl overflow-hidden text-foreground">
         
         {/* Top Header Bar */}
-        <div className="flex items-center justify-between border-b border-border/80 px-4 sm:px-8 py-4 sm:py-5 bg-card/60 backdrop-blur-md">
+        <div className="flex items-center justify-between border-b border-border/80 px-4 sm:px-8 py-4 sm:py-5 bg-card">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-tr from-indigo-600 to-indigo-500 text-white shadow-md shadow-indigo-500/20 font-bold text-sm tracking-wider">
+            <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-rose-600 text-white font-bold text-sm tracking-wider">
               MT
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-indigo-500 dark:text-indigo-400">
+                <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400">
                   {t('userGuide')}
                 </span>
               </div>
@@ -235,26 +234,18 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
             
             {/* Left Column: Visual Mockup Screen */}
             <div className="lg:col-span-6 flex flex-col justify-center items-center">
-              <div className="relative w-full rounded-2xl border border-border/80 bg-background/90 p-4 sm:p-5 shadow-inner overflow-hidden min-h-[290px] flex flex-col justify-center">
-                {/* Subtle grid pattern background */}
-                <div
-                  className="absolute inset-0 opacity-[0.04] dark:opacity-[0.07] pointer-events-none"
-                  style={{
-                    backgroundImage: `radial-gradient(currentColor 1px, transparent 1px)`,
-                    backgroundSize: '16px 16px',
-                  }}
-                />
+              <div className="relative w-full rounded-2xl border border-border/80 bg-background p-4 sm:p-5 overflow-hidden min-h-[290px] flex flex-col justify-center">
 
                 {/* Mockup Case 1: Add Bar */}
                 {currentStepData.mockupType === 'add-bar' && (
-                  <div className="relative z-10 w-full space-y-3.5 text-xs animate-in fade-in duration-200">
+                  <div className="relative z-10 w-full space-y-3.5 text-xs">
                     <div className="flex items-center justify-between border-b border-border/60 pb-2">
                       <div className="flex items-center gap-2 font-semibold text-foreground">
-                        <Search className="h-3.5 w-3.5 text-indigo-500" />
+                        <Search className="h-3.5 w-3.5 text-rose-500" />
                         <span>{isTh ? 'เพิ่มและติดตามมังงะ' : 'Add & Track Manga'}</span>
                       </div>
-                      <span className="rounded-md bg-indigo-500/10 px-2 py-0.5 text-[10px] font-medium text-indigo-500 border border-indigo-500/20">
-                        Smart Resolver
+                      <span className="rounded-md bg-rose-500/10 px-2 py-0.5 text-[10px] font-medium text-rose-600 dark:text-rose-400 border border-rose-500/20">
+                        URL Parser
                       </span>
                     </div>
 
@@ -262,8 +253,8 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
                       <label className="text-[11px] text-muted-foreground">
                         {isTh ? 'ลิงก์ตอนที่อ่าน (Mock URL):' : 'Chapter URL (Mock Link):'}
                       </label>
-                      <div className="flex items-center gap-2 rounded-xl border border-indigo-500/40 bg-card px-3 py-2 text-foreground font-mono text-[11px] shadow-xs">
-                        <span className="truncate text-indigo-500 dark:text-indigo-400">
+                      <div className="flex items-center gap-2 rounded-xl border border-rose-500/40 bg-card px-3 py-2 text-foreground font-mono text-[11px] shadow-xs">
+                        <span className="truncate text-rose-500 dark:text-rose-400">
                           https://demo-reader.example/series/solo-leveling/ch-179
                         </span>
                       </div>
@@ -286,7 +277,7 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
 
                     <button
                       type="button"
-                      className="w-full flex items-center justify-center gap-2 rounded-xl bg-indigo-600 py-2 text-xs font-semibold text-white shadow-md shadow-indigo-600/20"
+                      className="w-full flex items-center justify-center gap-2 rounded-xl bg-rose-600 py-2 text-xs font-semibold text-white shadow-md shadow-rose-600/20"
                     >
                       <BookOpen className="h-3.5 w-3.5" />
                       <span>{isTh ? 'บันทึกตอนอ่าน' : 'Track Chapter'}</span>
@@ -298,8 +289,8 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
                 {currentStepData.mockupType === 'series-card' && (
                   <div className="relative z-10 w-full space-y-3.5 text-xs animate-in fade-in duration-200">
                     <div className="flex items-center gap-3 p-3 rounded-xl border border-border bg-card shadow-xs">
-                      <div className="h-16 w-12 rounded-lg bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center shrink-0">
-                        <BookOpen className="h-5 w-5 text-indigo-500" />
+                      <div className="h-16 w-12 rounded-lg bg-rose-500/20 border border-rose-500/30 flex items-center justify-center shrink-0">
+                        <BookOpen className="h-5 w-5 text-rose-500" />
                       </div>
                       <div className="flex-1 min-w-0 space-y-1">
                         <div className="flex items-center gap-1.5">
@@ -321,7 +312,7 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
                       <div className="flex items-center justify-center gap-1.5 p-2 rounded-xl border border-border bg-card text-foreground font-semibold text-[11px]">
                         <span>{isTh ? 'อ่านตอนปัจจุบัน' : 'Read Current'}</span>
                       </div>
-                      <div className="flex items-center justify-center gap-1.5 p-2 rounded-xl bg-indigo-600 text-white font-semibold text-[11px] shadow-xs">
+                      <div className="flex items-center justify-center gap-1.5 p-2 rounded-xl bg-rose-600 text-white font-semibold text-[11px] shadow-xs">
                         <span>{isTh ? 'ตอนถัดไป Ch. 129' : 'Next Ch. 129'}</span>
                         <ArrowRight className="h-3 w-3" />
                       </div>
@@ -339,10 +330,10 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
                 {/* Mockup Case 3: Update Checker */}
                 {currentStepData.mockupType === 'update-checker' && (
                   <div className="relative z-10 w-full space-y-3.5 text-xs animate-in fade-in duration-200">
-                    <div className="p-3.5 rounded-xl border border-indigo-500/30 bg-indigo-500/5 space-y-2.5">
+                    <div className="p-3.5 rounded-xl border border-rose-500/30 bg-rose-500/5 space-y-2.5">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2 font-semibold text-foreground">
-                          <RefreshCw className="h-3.5 w-3.5 text-indigo-500" />
+                          <RefreshCw className="h-3.5 w-3.5 text-rose-500" />
                           <span>{isTh ? 'สแกนตอนใหม่ประจำวัน' : 'Daily Update Checker'}</span>
                         </div>
                         <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-500">
@@ -360,7 +351,7 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
                           <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                           <span className="font-semibold text-foreground truncate">Chainsaw Man</span>
                         </div>
-                        <span className="text-indigo-500 font-mono text-[11px] font-semibold">
+                        <span className="text-rose-500 font-mono text-[11px] font-semibold">
                           Ch. 175 {isTh ? 'ปล่อยแล้ว' : 'Ready'}
                         </span>
                       </div>
@@ -369,7 +360,7 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
                           <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                           <span className="font-semibold text-foreground truncate">Jujutsu Kaisen</span>
                         </div>
-                        <span className="text-indigo-500 font-mono text-[11px] font-semibold">
+                        <span className="text-rose-500 font-mono text-[11px] font-semibold">
                           Ch. 271 {isTh ? 'ปล่อยแล้ว' : 'Ready'}
                         </span>
                       </div>
@@ -382,7 +373,7 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
                   <div className="relative z-10 w-full space-y-3.5 text-xs animate-in fade-in duration-200">
                     <div className="p-3 rounded-xl border border-border bg-card space-y-2">
                       <div className="flex items-center gap-2 font-semibold text-foreground">
-                        <Download className="h-3.5 w-3.5 text-indigo-500" />
+                        <Download className="h-3.5 w-3.5 text-rose-500" />
                         <span>{isTh ? 'ส่งออกคลังข้อมูลสำรอง' : 'Export JSON Backup'}</span>
                       </div>
                       <div className="flex items-center justify-between text-[11px] text-muted-foreground">
@@ -416,7 +407,7 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
             <div className="lg:col-span-6 space-y-4 sm:space-y-5">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                  <span className="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
                     {currentStepData.badge}
                   </span>
                 </div>
@@ -465,7 +456,7 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
               type="checkbox"
               checked={dontShowAgain}
               onChange={handleCheckboxChange}
-              className="h-4 w-4 rounded border-border text-indigo-600 focus:ring-indigo-500 cursor-pointer accent-indigo-600"
+              className="h-4 w-4 rounded border-border text-rose-600 focus:ring-rose-500 cursor-pointer accent-rose-600"
             />
             <label
               htmlFor="hide-tutorial-checkbox"
@@ -500,7 +491,7 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
               <button
                 type="button"
                 onClick={() => setCurrentStep((prev) => prev + 1)}
-                className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold text-white cursor-pointer shadow-md shadow-indigo-600/20 transition-all ml-auto sm:ml-0"
+                className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-semibold text-white cursor-pointer shadow-md shadow-rose-600/20 transition-all ml-auto sm:ml-0"
               >
                 <span>{t('nextStep')}</span>
                 <ChevronRight className="h-3.5 w-3.5" />

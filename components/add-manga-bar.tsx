@@ -5,11 +5,9 @@ import {
   Plus,
   Link as LinkIcon,
   Loader2,
-  Sparkles,
   Check,
   AlertCircle,
   ListPlus,
-  FileText,
   CheckCircle2,
   XCircle,
 } from 'lucide-react';
@@ -201,7 +199,7 @@ export function AddMangaBar({ onSaveSuccess }: AddMangaBarProps) {
   };
 
   return (
-    <div className="w-full rounded-2xl border border-border bg-card/70 p-4 shadow-xl backdrop-blur-md transition-colors duration-200">
+    <div className="w-full rounded-2xl border border-border bg-card p-4 shadow-sm transition-colors duration-200">
       {/* Mode Switcher Tabs */}
       <div className="flex items-center justify-between border-b border-border/60 pb-3 mb-3">
         <div className="flex items-center gap-1.5 p-1 rounded-xl bg-background border border-border">
@@ -232,7 +230,7 @@ export function AddMangaBar({ onSaveSuccess }: AddMangaBarProps) {
         </div>
 
         {mode === 'bulk' && (
-          <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400">
+          <span className="text-xs font-medium text-rose-600 dark:text-rose-400">
             {t('bulkDetected', { count: parsedUrls.length })}
           </span>
         )}
@@ -245,7 +243,7 @@ export function AddMangaBar({ onSaveSuccess }: AddMangaBarProps) {
             <div className="relative flex-1">
               <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-muted-foreground">
                 {isResolving ? (
-                  <Loader2 className="h-4 w-4 animate-spin text-indigo-500" />
+                  <Loader2 className="h-4 w-4 animate-spin text-rose-500" />
                 ) : (
                   <LinkIcon className="h-4 w-4" />
                 )}
@@ -255,14 +253,14 @@ export function AddMangaBar({ onSaveSuccess }: AddMangaBarProps) {
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder={t('urlPlaceholder')}
-                className="w-full rounded-xl border border-border bg-background py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground transition-all focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500/20"
+                className="w-full rounded-xl border border-border bg-background py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground transition-all focus:border-rose-500 focus:outline-none focus:ring-1 focus:ring-rose-500/20"
               />
             </div>
 
             <button
               type="submit"
               disabled={!url.trim() || isSaving || isResolving}
-              className="flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all hover:bg-indigo-500 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-rose-500 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               {isSaving ? (
                 <>
@@ -325,14 +323,14 @@ export function AddMangaBar({ onSaveSuccess }: AddMangaBarProps) {
                       value={customTitle}
                       onChange={(e) => setCustomTitle(e.target.value)}
                       placeholder={t('customTitlePlaceholder')}
-                      className="w-full rounded-lg border border-border bg-background px-2.5 py-1 text-xs text-foreground placeholder:text-muted-foreground focus:border-indigo-500 focus:outline-none"
+                      className="w-full rounded-lg border border-border bg-background px-2.5 py-1 text-xs text-foreground placeholder:text-muted-foreground focus:border-rose-500 focus:outline-none"
                     />
                     <input
                       type="text"
                       value={tagsInput}
                       onChange={(e) => setTagsInput(e.target.value)}
                       placeholder={t('tagsPlaceholder')}
-                      className="w-full rounded-lg border border-border bg-background px-2.5 py-1 text-xs text-foreground placeholder:text-muted-foreground focus:border-indigo-500 focus:outline-none"
+                      className="w-full rounded-lg border border-border bg-background px-2.5 py-1 text-xs text-foreground placeholder:text-muted-foreground focus:border-rose-500 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -350,7 +348,7 @@ export function AddMangaBar({ onSaveSuccess }: AddMangaBarProps) {
               disabled={isBulkRunning}
               onChange={(e) => setBulkText(e.target.value)}
               placeholder={t('bulkPlaceholder')}
-              className="w-full rounded-xl border border-border bg-background p-3 text-xs sm:text-sm font-mono text-foreground placeholder:text-muted-foreground focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500/20 resize-y"
+              className="w-full rounded-xl border border-border bg-background p-3 text-xs sm:text-sm font-mono text-foreground placeholder:text-muted-foreground focus:border-rose-500 focus:outline-none focus:ring-1 focus:ring-rose-500/20 resize-y"
             />
           </div>
 
@@ -361,14 +359,14 @@ export function AddMangaBar({ onSaveSuccess }: AddMangaBarProps) {
               disabled={isBulkRunning}
               onChange={(e) => setBulkTagsInput(e.target.value)}
               placeholder={t('tagsPlaceholder')}
-              className="w-full sm:w-80 rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:border-indigo-500 focus:outline-none"
+              className="w-full sm:w-80 rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:border-rose-500 focus:outline-none"
             />
 
             <button
               type="button"
               onClick={handleStartBulk}
               disabled={parsedUrls.length === 0 || isBulkRunning}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-2 text-sm font-semibold text-white shadow-xs transition-all hover:bg-indigo-500 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-6 py-2 text-sm font-semibold text-white transition-colors hover:bg-rose-500 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               {isBulkRunning ? (
                 <>
@@ -394,7 +392,7 @@ export function AddMangaBar({ onSaveSuccess }: AddMangaBarProps) {
             <div className="space-y-1.5 pt-1">
               <div className="w-full h-2 rounded-full bg-background overflow-hidden border border-border">
                 <div
-                  className="h-full bg-indigo-600 dark:bg-indigo-500 transition-all duration-300"
+                  className="h-full bg-rose-600 dark:bg-rose-500 transition-all duration-300"
                   style={{
                     width: `${Math.round(
                       (bulkProgress.filter((p) => p.status === 'success' || p.status === 'error').length /
@@ -438,7 +436,7 @@ export function AddMangaBar({ onSaveSuccess }: AddMangaBarProps) {
                   </span>
                   <div className="shrink-0 flex items-center gap-1">
                     {item.status === 'processing' && (
-                      <span className="flex items-center gap-1 text-indigo-500">
+                      <span className="flex items-center gap-1 text-rose-500">
                         <Loader2 className="h-3 w-3 animate-spin" />
                       </span>
                     )}

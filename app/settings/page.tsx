@@ -1,8 +1,25 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { BookOpen, Check } from 'lucide-react';
+import {
+  BookOpen,
+  Check,
+  Zap,
+  Hand,
+  Upload,
+  Download,
+  CheckCircle2,
+  XCircle,
+  Search,
+  RefreshCw,
+  Trash2,
+  Key,
+  Smartphone,
+  MessageSquare,
+  Pin,
+  Layers,
+} from 'lucide-react';
 import { usePreferences } from '@/lib/preferences-context';
 
 interface ApiTokenItem {
@@ -315,7 +332,7 @@ export default function SettingsPage() {
       <section className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-4">
         <div>
           <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-indigo-500" />
+            <BookOpen className="w-5 h-5 text-rose-500" />
             {t('autoStatusSectionTitle')}
           </h2>
           <p className="text-xs text-muted-foreground mt-1">
@@ -330,15 +347,16 @@ export default function SettingsPage() {
             onClick={() => setAutoUpdateStatus(true)}
             className={`flex flex-col text-left p-4 rounded-xl border transition-all cursor-pointer ${
               autoUpdateStatus
-                ? 'border-indigo-500 bg-indigo-500/10 ring-1 ring-indigo-500'
+                ? 'border-rose-500 bg-rose-500/10 ring-1 ring-rose-500'
                 : 'border-border bg-background hover:bg-card-hover'
             }`}
           >
             <div className="flex items-center justify-between w-full">
               <span className="text-sm font-semibold text-foreground flex items-center gap-2">
-                <span>⚡</span> {t('autoStatusOptionAuto')}
+                <Zap className="w-4 h-4 text-rose-500" />
+                {t('autoStatusOptionAuto')}
               </span>
-              {autoUpdateStatus && <Check className="w-4 h-4 text-indigo-500 shrink-0" />}
+              {autoUpdateStatus && <Check className="w-4 h-4 text-rose-500 shrink-0" />}
             </div>
             <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
               {t('autoStatusOptionAutoDesc')}
@@ -351,15 +369,16 @@ export default function SettingsPage() {
             onClick={() => setAutoUpdateStatus(false)}
             className={`flex flex-col text-left p-4 rounded-xl border transition-all cursor-pointer ${
               !autoUpdateStatus
-                ? 'border-indigo-500 bg-indigo-500/10 ring-1 ring-indigo-500'
+                ? 'border-rose-500 bg-rose-500/10 ring-1 ring-rose-500'
                 : 'border-border bg-background hover:bg-card-hover'
             }`}
           >
             <div className="flex items-center justify-between w-full">
               <span className="text-sm font-semibold text-foreground flex items-center gap-2">
-                <span>✋</span> {t('autoStatusOptionManual')}
+                <Hand className="w-4 h-4 text-rose-500" />
+                {t('autoStatusOptionManual')}
               </span>
-              {!autoUpdateStatus && <Check className="w-4 h-4 text-indigo-500 shrink-0" />}
+              {!autoUpdateStatus && <Check className="w-4 h-4 text-rose-500 shrink-0" />}
             </div>
             <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
               {t('autoStatusOptionManualDesc')}
@@ -372,9 +391,7 @@ export default function SettingsPage() {
       <section className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-6">
         <div>
           <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-            <svg className="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-            </svg>
+            <Upload className="w-5 h-5 text-emerald-500" />
             {t('sectionBackupTitle')}
           </h2>
           <p className="text-xs text-muted-foreground mt-1">
@@ -386,7 +403,10 @@ export default function SettingsPage() {
           {/* Export Box */}
           <div className="bg-background border border-border rounded-xl p-5 space-y-3 flex flex-col justify-between">
             <div>
-              <div className="text-sm font-semibold text-foreground flex items-center gap-2"><span>📦</span> {t('exportLibraryTitle')}</div>
+              <div className="text-sm font-semibold text-foreground flex items-center gap-2">
+                <Download className="w-4 h-4 text-muted-foreground" />
+                {t('exportLibraryTitle')}
+              </div>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{t('exportLibraryDesc')}</p>
             </div>
             <button
@@ -400,7 +420,10 @@ export default function SettingsPage() {
           {/* Import Box */}
           <div className="bg-background border border-border rounded-xl p-5 space-y-3 flex flex-col justify-between">
             <div>
-              <div className="text-sm font-semibold text-foreground flex items-center gap-2"><span>📥</span> {t('importTitle')}</div>
+              <div className="text-sm font-semibold text-foreground flex items-center gap-2">
+                <Upload className="w-4 h-4 text-muted-foreground" />
+                {t('importTitle')}
+              </div>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{t('importDesc')}</p>
             </div>
 
@@ -415,7 +438,7 @@ export default function SettingsPage() {
               />
               <label
                 htmlFor="import-file-input"
-                className="w-full px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 cursor-pointer text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20"
+                className="w-full px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 cursor-pointer text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2"
               >
                 {analyzingImport ? t('analyzingFile') : t('selectFileToImport')}
               </label>
@@ -426,28 +449,29 @@ export default function SettingsPage() {
         {/* Success/Error Banners */}
         {importSuccessMessage && (
           <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
-            <span>✅</span>
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{importSuccessMessage}</span>
           </div>
         )}
 
         {importErrorMessage && (
           <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
-            <span>❌</span>
+            <XCircle className="w-4 h-4 shrink-0" />
             <span>{importErrorMessage}</span>
           </div>
         )}
 
         {/* Dry-Run Preview Modal / Panel */}
         {importPreview && (
-          <div className="bg-card border border-indigo-500/40 rounded-xl p-5 space-y-4 shadow-xl">
+          <div className="bg-card border border-rose-500/40 rounded-xl p-5 space-y-4 shadow-lg">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div>
                 <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-                  <span>🔎</span> Import Preview (Dry-Run)
+                  <Search className="w-4 h-4 text-rose-500" />
+                  Import Preview (Dry-Run)
                 </h3>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Found {importPreview.totalItems} items: <strong className="text-emerald-600 dark:text-emerald-400">{importPreview.newSeriesCount} new series</strong>, <strong className="text-indigo-600 dark:text-indigo-400">{importPreview.existingSeriesCount} existing series updates</strong>.
+                  Found {importPreview.totalItems} items: <strong className="text-emerald-600 dark:text-emerald-400">{importPreview.newSeriesCount} new series</strong>, <strong className="text-rose-600 dark:text-rose-400">{importPreview.existingSeriesCount} existing series updates</strong>.
                 </p>
               </div>
               <button
@@ -479,7 +503,7 @@ export default function SettingsPage() {
                         New Series
                       </span>
                     ) : (
-                      <span className="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-medium text-[11px] border border-indigo-500/20">
+                      <span className="px-2 py-0.5 rounded bg-rose-500/10 text-rose-600 dark:text-rose-400 font-medium text-[11px] border border-rose-500/20">
                         Update Existing
                       </span>
                     )}
@@ -515,9 +539,7 @@ export default function SettingsPage() {
       <section className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-6">
         <div>
           <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-            <svg className="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-            </svg>
+            <Layers className="w-5 h-5 text-rose-500" />
             {t('sectionJobsTitle')}
           </h2>
           <p className="text-xs text-muted-foreground mt-1">
@@ -529,7 +551,10 @@ export default function SettingsPage() {
           {/* Purge Job Card */}
           <div className="bg-background border border-border rounded-xl p-5 space-y-4 flex flex-col justify-between">
             <div>
-              <div className="text-sm font-semibold text-foreground flex items-center gap-2"><span>🧹</span> {t('purgeJobTitle').replace('🧹 ','')}</div>
+              <div className="text-sm font-semibold text-foreground flex items-center gap-2">
+                <Trash2 className="w-4 h-4 text-muted-foreground" />
+                {t('purgeJobTitle').replace('🧹 ','')}
+              </div>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{t('purgeJobDesc')}</p>
             </div>
             <div className="space-y-2">
@@ -551,7 +576,10 @@ export default function SettingsPage() {
           {/* Update Check Job Card */}
           <div className="bg-background border border-border rounded-xl p-5 space-y-4 flex flex-col justify-between">
             <div>
-              <div className="text-sm font-semibold text-foreground flex items-center gap-2"><span>🔄</span> {t('updateJobTitle').replace('🔄 ','')}</div>
+              <div className="text-sm font-semibold text-foreground flex items-center gap-2">
+                <RefreshCw className="w-4 h-4 text-muted-foreground" />
+                {t('updateJobTitle').replace('🔄 ','')}
+              </div>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{t('updateJobDesc')}</p>
             </div>
             <div className="space-y-2">
@@ -576,9 +604,7 @@ export default function SettingsPage() {
       <section className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-6">
         <div>
           <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-            <svg className="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
-            </svg>
+            <Key className="w-5 h-5 text-rose-500" />
             {t('sectionTokensTitle')}
           </h2>
           <p className="text-xs text-muted-foreground mt-1">
@@ -594,12 +620,12 @@ export default function SettingsPage() {
             placeholder={t('tokenNamePlaceholder')}
             value={newTokenName}
             onChange={(e) => setNewTokenName(e.target.value)}
-            className="flex-1 px-4 py-2 rounded-xl bg-background border border-border text-foreground text-sm focus:outline-none focus:border-indigo-500 transition-colors"
+            className="flex-1 px-4 py-2 rounded-xl bg-background border border-border text-foreground text-sm focus:outline-none focus:border-rose-500 transition-colors"
           />
           <button
             type="submit"
             disabled={creatingToken}
-            className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-medium text-sm transition-colors shadow-xs whitespace-nowrap cursor-pointer"
+            className="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white font-medium text-sm transition-colors shadow-xs whitespace-nowrap cursor-pointer"
           >
             {creatingToken ? t('generating') : t('createToken')}
           </button>
@@ -698,7 +724,7 @@ export default function SettingsPage() {
                   type="button"
                   onClick={() => setTokenMode('single_user')}
                   className={`flex-1 py-1.5 px-3 rounded-md text-xs font-medium transition-colors cursor-pointer ${
-                    tokenMode === 'single_user' ? 'bg-indigo-600 text-white shadow-xs' : 'text-muted-foreground hover:text-foreground'
+                    tokenMode === 'single_user' ? 'bg-rose-600 text-white shadow-xs' : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   Single User Mode
@@ -707,7 +733,7 @@ export default function SettingsPage() {
                   type="button"
                   onClick={() => setTokenMode('custom')}
                   className={`flex-1 py-1.5 px-3 rounded-md text-xs font-medium transition-colors cursor-pointer ${
-                    tokenMode === 'custom' ? 'bg-indigo-600 text-white shadow-xs' : 'text-muted-foreground hover:text-foreground'
+                    tokenMode === 'custom' ? 'bg-rose-600 text-white shadow-xs' : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   Custom API Key
@@ -725,7 +751,7 @@ export default function SettingsPage() {
                   type="button"
                   onClick={() => setBookmarkletType('toast')}
                   className={`flex-1 py-1.5 px-3 rounded-md text-xs font-medium transition-colors cursor-pointer ${
-                    bookmarkletType === 'toast' ? 'bg-indigo-600 text-white shadow-xs' : 'text-muted-foreground hover:text-foreground'
+                    bookmarkletType === 'toast' ? 'bg-rose-600 text-white shadow-xs' : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   In-Page Toast (Silent)
@@ -734,7 +760,7 @@ export default function SettingsPage() {
                   type="button"
                   onClick={() => setBookmarkletType('popup')}
                   className={`flex-1 py-1.5 px-3 rounded-md text-xs font-medium transition-colors cursor-pointer ${
-                    bookmarkletType === 'popup' ? 'bg-indigo-600 text-white shadow-xs' : 'text-muted-foreground hover:text-foreground'
+                    bookmarkletType === 'popup' ? 'bg-rose-600 text-white shadow-xs' : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   Popup Window
@@ -754,7 +780,7 @@ export default function SettingsPage() {
                 placeholder="Paste mgt_... raw token"
                 value={customTokenInput}
                 onChange={(e) => setCustomTokenInput(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-card border border-border text-xs font-mono text-foreground focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 rounded-lg bg-card border border-border text-xs font-mono text-foreground focus:outline-none focus:border-rose-500"
               />
             </div>
           )}
@@ -768,11 +794,12 @@ export default function SettingsPage() {
               href={activeBookmarkletCode}
               onClick={(e) => {
                 e.preventDefault();
-                alert('👉 Drag this button to your browser Bookmarks Bar (Ctrl+Shift+B / Cmd+Shift+B to show bookmarks bar).');
+                alert('Drag this button to your browser Bookmarks Bar (Ctrl+Shift+B / Cmd+Shift+B to show bookmarks bar).');
               }}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-amber-950 font-bold text-sm shadow-xs cursor-grab active:cursor-grabbing transition-all border border-amber-400 select-none"
             >
-              <span>📌 + Track Manga</span>
+              <Pin className="w-4 h-4" />
+              <span>+ Track Manga</span>
             </a>
           </div>
           <p className="text-[11px] text-muted-foreground">
@@ -805,9 +832,7 @@ export default function SettingsPage() {
       <section className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-6">
         <div>
           <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-            <svg className="w-5 h-5 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-            </svg>
+            <Smartphone className="w-5 h-5 text-sky-500" />
               {t('sectionMobileTitle')}
           </h2>
           <p className="text-xs text-muted-foreground mt-1">
@@ -819,7 +844,7 @@ export default function SettingsPage() {
           {/* iOS Shortcuts Card */}
           <div className="bg-background border border-border rounded-xl p-4 space-y-3">
             <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-              <span className="text-base">🍎</span> iOS Shortcut (Share Sheet)
+              iOS Shortcut (Share Sheet)
             </div>
             <ol className="text-xs text-muted-foreground space-y-2 list-decimal list-inside leading-relaxed">
               <li>Open the <strong>Shortcuts</strong> app on your iPhone or iPad.</li>
@@ -841,7 +866,7 @@ export default function SettingsPage() {
           {/* Android Web Share Target Card */}
           <div className="bg-background border border-border rounded-xl p-4 space-y-3">
             <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-              <span className="text-base">🤖</span> Android & Chrome PWA
+              Android &amp; Chrome PWA
             </div>
             <ol className="text-xs text-muted-foreground space-y-2 list-decimal list-inside leading-relaxed">
               <li>Open this website in <strong>Google Chrome</strong> on Android.</li>
@@ -861,9 +886,7 @@ export default function SettingsPage() {
       <section id="feedback" className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-6">
         <div>
           <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-            <svg className="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-            </svg>
+            <MessageSquare className="w-5 h-5 text-rose-500" />
             Feedback & Bug Reports
           </h2>
           <p className="text-xs text-muted-foreground mt-1">
@@ -873,7 +896,7 @@ export default function SettingsPage() {
 
         {feedbackSent ? (
           <div className="p-5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs flex items-center gap-3">
-            <span className="text-xl">✅</span>
+            <CheckCircle2 className="w-5 h-5 shrink-0" />
             <div>
               <div className="font-semibold text-sm">Thanks — we&apos;ll take a look!</div>
               <p className="text-muted-foreground mt-0.5">Your feedback has been submitted directly to the developer.</p>
@@ -894,9 +917,9 @@ export default function SettingsPage() {
               </label>
               <div className="flex gap-2">
                 {[
-                  { id: 'bug', label: '🐛 Bug Report' },
-                  { id: 'feature', label: '💡 Feature Request' },
-                  { id: 'general', label: '💬 General Feedback' },
+                  { id: 'bug', label: 'Bug Report' },
+                  { id: 'feature', label: 'Feature Request' },
+                  { id: 'general', label: 'General Feedback' },
                 ].map((item) => (
                   <button
                     key={item.id}
@@ -904,7 +927,7 @@ export default function SettingsPage() {
                     onClick={() => setFeedbackType(item.id as 'bug' | 'feature' | 'general')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                       feedbackType === item.id
-                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+                        ? 'bg-rose-600 text-white border-rose-600'
                         : 'bg-card border-border text-muted-foreground hover:text-foreground'
                     }`}
                   >
@@ -925,7 +948,7 @@ export default function SettingsPage() {
                 value={feedbackMessage}
                 onChange={(e) => setFeedbackMessage(e.target.value)}
                 placeholder="Describe what happened, including any manga chapter URL that produced unexpected results..."
-                className="w-full p-3 rounded-xl bg-card border border-border text-foreground text-xs placeholder:text-muted-foreground focus:outline-none focus:border-indigo-500 resize-y"
+                className="w-full p-3 rounded-xl bg-card border border-border text-foreground text-xs placeholder:text-muted-foreground focus:outline-none focus:border-rose-500 resize-y"
               />
             </div>
 
@@ -939,7 +962,7 @@ export default function SettingsPage() {
                 value={feedbackScreenshot}
                 onChange={(e) => setFeedbackScreenshot(e.target.value)}
                 placeholder="https://imgur.com/... or image link"
-                className="w-full px-3 py-2 rounded-xl bg-card border border-border text-foreground text-xs placeholder:text-muted-foreground focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 rounded-xl bg-card border border-border text-foreground text-xs placeholder:text-muted-foreground focus:outline-none focus:border-rose-500"
               />
             </div>
 
@@ -950,7 +973,7 @@ export default function SettingsPage() {
               <button
                 type="submit"
                 disabled={submittingFeedback || !feedbackMessage.trim()}
-                className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white text-xs font-semibold transition-colors cursor-pointer"
               >
                 {submittingFeedback ? 'Sending...' : 'Submit Feedback'}
               </button>

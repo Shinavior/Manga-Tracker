@@ -14,12 +14,12 @@ export default function AboutPage() {
       {/* Header */}
       <div className="flex items-center justify-between border-b border-border pb-6">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-600/20">
+          <div className="h-10 w-10 rounded-xl bg-rose-600 text-white flex items-center justify-center">
             <BookOpen className="h-5 w-5" />
           </div>
           <div>
             <h1 className="text-xl font-bold text-foreground">About Manga Tracker</h1>
-            <p className="text-xs text-muted-foreground">Smart chapter ingestion & single-row library manager</p>
+            <p className="text-xs text-muted-foreground">Chapter tracking &amp; single-row library manager</p>
           </div>
         </div>
         <Link
@@ -34,12 +34,12 @@ export default function AboutPage() {
       {/* Main Info Card */}
       <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-6 shadow-xs">
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-xs font-semibold text-rose-600 dark:text-rose-400">
             <span>Release</span>
             <span>v{version}</span>
           </div>
           <h2 className="text-xl font-bold text-foreground">
-            Created by <span className="text-indigo-600 dark:text-indigo-400">Shinavior</span>
+            Created by <span className="text-rose-600 dark:text-rose-400">Shinavior</span>
           </h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
             Manga Tracker was designed to solve the friction of tracking reading progress across disparate manga readers.
@@ -61,7 +61,7 @@ export default function AboutPage() {
           </a>
           <Link
             href="/settings#feedback"
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors shadow-xs"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white transition-colors"
           >
             <MessageSquare className="h-4 w-4" />
             <span>Report a Bug / Feedback</span>
@@ -73,7 +73,7 @@ export default function AboutPage() {
       <div className="grid sm:grid-cols-2 gap-4">
         <div className="p-5 rounded-2xl border border-border bg-card space-y-3 shadow-xs">
           <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-            <Code2 className="h-4 w-4 text-indigo-500" />
+            <Code2 className="h-4 w-4 text-rose-500" />
             <span>Framework & Styling</span>
           </div>
           <p className="text-xs text-muted-foreground leading-relaxed">

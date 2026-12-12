@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import {
@@ -155,7 +155,7 @@ export default function AdminAnnouncementsPage() {
             <button
               type="button"
               onClick={() => setShowCreate(!showCreate)}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>{showCreate ? 'Close Form' : 'New Announcement (เขียนประกาศ)'}</span>
@@ -166,11 +166,11 @@ export default function AdminAnnouncementsPage() {
           {showCreate && (
             <form
               onSubmit={handleCreate}
-              className="p-5 sm:p-6 rounded-2xl border border-indigo-500/30 bg-card shadow-xs space-y-4 animate-in fade-in duration-200"
+              className="p-5 sm:p-6 rounded-2xl border border-rose-500/30 bg-card shadow-xs space-y-4 animate-in fade-in duration-200"
             >
               <div className="flex items-center justify-between border-b border-border/80 pb-2">
                 <h3 className="font-bold text-sm text-foreground flex items-center gap-2">
-                  <Bell className="h-4 w-4 text-indigo-500" />
+                  <Bell className="h-4 w-4 text-rose-500" />
                   <span>Create New Announcement</span>
                 </h3>
               </div>
@@ -190,7 +190,7 @@ export default function AdminAnnouncementsPage() {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="e.g. System Update v0.2.0: New Features Released"
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-background text-foreground focus:outline-hidden focus:ring-1 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-background text-foreground focus:outline-hidden focus:ring-1 focus:ring-rose-500"
                     required
                   />
                 </div>
@@ -200,7 +200,7 @@ export default function AdminAnnouncementsPage() {
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as any)}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-background text-foreground focus:outline-hidden focus:ring-1 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-background text-foreground focus:outline-hidden focus:ring-1 focus:ring-rose-500"
                   >
                     <option value="update">System Update (อัปเดตระบบ)</option>
                     <option value="feature">New Feature (ฟีเจอร์ใหม่)</option>
@@ -213,7 +213,7 @@ export default function AdminAnnouncementsPage() {
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-medium text-foreground">Content (เนื้อหา)</label>
-                  <span className="text-[10px] text-indigo-500 font-mono">
+                  <span className="text-[10px] text-rose-500 font-mono">
                     Markdown: ![คำอธิบาย](URL รูป) | **ตัวหนา** | [ลิงก์](URL)
                   </span>
                 </div>
@@ -222,7 +222,7 @@ export default function AdminAnnouncementsPage() {
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
                   placeholder="Details... Supports images like ![screenshot](https://example.com/pic.png)"
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-background text-foreground focus:outline-hidden focus:ring-1 focus:ring-indigo-500 leading-relaxed"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-background text-foreground focus:outline-hidden focus:ring-1 focus:ring-rose-500 leading-relaxed"
                   required
                 />
               </div>
@@ -234,7 +234,7 @@ export default function AdminAnnouncementsPage() {
                   value={linkUrl}
                   onChange={(e) => setLinkUrl(e.target.value)}
                   placeholder="https://demo-tracker.example.com/changelog"
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-background text-foreground focus:outline-hidden focus:ring-1 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-background text-foreground focus:outline-hidden focus:ring-1 focus:ring-rose-500"
                 />
               </div>
 
@@ -244,10 +244,10 @@ export default function AdminAnnouncementsPage() {
                     type="checkbox"
                     checked={isPinned}
                     onChange={(e) => setIsPinned(e.target.checked)}
-                    className="h-4 w-4 rounded border-border text-indigo-600 focus:ring-indigo-500 accent-indigo-600 cursor-pointer"
+                    className="h-4 w-4 rounded border-border text-rose-600 focus:ring-rose-500 accent-rose-600 cursor-pointer"
                   />
                   <span className="text-xs text-foreground font-medium flex items-center gap-1">
-                    <Pin className="h-3 w-3 text-indigo-500" />
+                    <Pin className="h-3 w-3 text-rose-500" />
                     <span>Pin to top (ปักหมุดไว้บนสุด)</span>
                   </span>
                 </label>
@@ -263,7 +263,7 @@ export default function AdminAnnouncementsPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold text-white shadow-xs disabled:opacity-50"
+                    className="px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-semibold text-white shadow-xs disabled:opacity-50"
                   >
                     {submitting ? 'Publishing...' : 'Publish Announcement'}
                   </button>
@@ -275,7 +275,7 @@ export default function AdminAnnouncementsPage() {
           {/* Announcements Table */}
           {loading ? (
             <div className="flex flex-col items-center justify-center py-20 text-muted-foreground text-xs gap-3">
-              <Loader2 className="h-6 w-6 animate-spin text-indigo-500" />
+              <Loader2 className="h-6 w-6 animate-spin text-rose-500" />
               <span>Loading announcements...</span>
             </div>
           ) : items.length === 0 ? (
@@ -292,7 +292,7 @@ export default function AdminAnnouncementsPage() {
                     <div className="space-y-1.5 flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         {item.isPinned && (
-                          <span className="flex items-center gap-1 rounded-md bg-indigo-500/10 px-2 py-0.5 text-[10px] font-bold text-indigo-500 border border-indigo-500/20">
+                          <span className="flex items-center gap-1 rounded-md bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold text-rose-500 border border-rose-500/20">
                             <Pin className="h-3 w-3" />
                             <span>Pinned</span>
                           </span>
@@ -324,7 +324,7 @@ export default function AdminAnnouncementsPage() {
                           href={item.linkUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] text-indigo-500 hover:underline font-mono"
+                          className="inline-flex items-center gap-1 text-[11px] text-rose-500 hover:underline font-mono"
                         >
                           <ExternalLink className="h-3 w-3" />
                           <span>{item.linkUrl}</span>

@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import {
   BookOpen,
   Settings as SettingsIcon,
-  Sparkles,
   Moon,
   Sun,
   User,
@@ -127,19 +126,19 @@ export function HeaderNavbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-border bg-background/85 backdrop-blur-md transition-colors duration-200">
+      <header className="sticky top-0 z-40 w-full border-b border-border bg-background transition-colors duration-200">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8">
           
           {/* Left Brand & Desktop Navigation */}
           <div className="flex items-center gap-4 sm:gap-6 min-w-0">
             <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-              <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-indigo-600 shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+              <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-rose-600 transition-transform group-hover:scale-105">
                 <BookOpen className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
               </div>
               <div className="min-w-0">
                 <span className="text-base sm:text-lg font-bold tracking-tight text-foreground flex items-center gap-1.5 sm:gap-2 truncate">
                   {t('appTitle')}
-                  <span className="rounded-md bg-indigo-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 shrink-0">
+                  <span className="rounded-md bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-rose-600 dark:text-rose-400 border border-rose-500/20 shrink-0">
                     {t('mvpBadge')}
                   </span>
                 </span>
@@ -202,9 +201,9 @@ export function HeaderNavbar() {
               type="button"
               onClick={() => setIsHelpOpen(true)}
               title={t('howToUse')}
-              className="flex items-center gap-1.5 rounded-xl border border-border bg-card px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-foreground shadow-xs hover:bg-card-hover hover:border-indigo-500/40 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 rounded-xl border border-border bg-card px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-card-hover hover:border-rose-500/40 transition-colors cursor-pointer"
             >
-              <HelpCircle className="h-4 w-4 text-indigo-500 shrink-0" />
+              <HelpCircle className="h-4 w-4 text-rose-500 shrink-0" />
               <span className="hidden sm:inline">{t('howToUse')}</span>
             </button>
 
@@ -216,12 +215,12 @@ export function HeaderNavbar() {
                 setHasUnreadAnnouncements(false);
               }}
               title={t('announcements')}
-              className="relative flex items-center gap-1.5 rounded-xl border border-border bg-card px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-foreground shadow-xs hover:bg-card-hover hover:border-indigo-500/40 transition-colors cursor-pointer"
+              className="relative flex items-center gap-1.5 rounded-xl border border-border bg-card px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-card-hover hover:border-rose-500/40 transition-colors cursor-pointer"
             >
               <div className="relative">
                 <Bell className="h-4 w-4 text-foreground shrink-0" />
                 {hasUnreadAnnouncements && (
-                  <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-indigo-500 ring-2 ring-background animate-pulse" />
+                  <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-background" />
                 )}
               </div>
               <span className="hidden sm:inline">{t('announcements')}</span>
@@ -248,9 +247,9 @@ export function HeaderNavbar() {
                 className="flex items-center justify-center h-8 w-8 rounded-xl border border-border bg-card text-foreground shadow-xs hover:bg-card-hover transition-colors cursor-pointer"
               >
                 {isLight ? (
-                  <Sun className="h-4 w-4 text-amber-500 animate-in spin-in-180 duration-200" />
+                  <Sun className="h-4 w-4 text-amber-500" />
                 ) : (
-                  <Moon className="h-4 w-4 text-indigo-400 animate-in spin-in-180 duration-200" />
+                  <Moon className="h-4 w-4 text-rose-400" />
                 )}
               </button>
             </div>
@@ -264,7 +263,7 @@ export function HeaderNavbar() {
                     onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
                     className="flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs text-foreground hover:bg-card-hover transition-colors cursor-pointer shadow-xs"
                   >
-                    <div className="h-5 w-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[10px] font-bold">
+                    <div className="h-5 w-5 rounded-full bg-rose-600 text-white flex items-center justify-center text-[10px] font-bold">
                       {user.email ? user.email.charAt(0).toUpperCase() : 'U'}
                     </div>
                     <span className="max-w-[120px] truncate">{user.email}</span>
@@ -276,7 +275,7 @@ export function HeaderNavbar() {
                         className="fixed inset-0 z-20"
                         onClick={() => setIsUserMenuOpen(false)}
                       />
-                      <div className="absolute right-0 top-full z-30 mt-1.5 w-48 rounded-xl border border-border bg-card p-1.5 shadow-xl backdrop-blur-xl animate-in fade-in zoom-in-95 duration-100 divide-y divide-border/60">
+                      <div className="absolute right-0 top-full z-30 mt-1.5 w-48 rounded-xl border border-border bg-card p-1.5 shadow-lg divide-y divide-border/60">
                         <div className="px-2.5 py-1.5 text-xs">
                           <div className="font-semibold text-foreground truncate">{user.email}</div>
                           <div className="text-[10px] text-muted-foreground">Connected Account</div>
@@ -303,7 +302,7 @@ export function HeaderNavbar() {
                             onClick={() => setIsUserMenuOpen(false)}
                             className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs text-foreground hover:bg-card-hover"
                           >
-                            <ShieldCheck className="h-3.5 w-3.5 text-indigo-500" />
+                            <ShieldCheck className="h-3.5 w-3.5 text-rose-500" />
                             <span>Admin Dashboard</span>
                           </Link>
                           <Link
@@ -332,7 +331,7 @@ export function HeaderNavbar() {
               ) : (
                 <Link
                   href="/login"
-                  className="flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 transition-colors shadow-xs"
+                  className="flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 transition-colors"
                 >
                   <LogIn className="h-3.5 w-3.5" />
                   <span>{language === 'th' ? 'เข้าสู่ระบบ' : 'Log In'}</span>
@@ -355,7 +354,7 @@ export function HeaderNavbar() {
 
         {/* Mobile Slide-down / Drawer Navigation Menu */}
         {isMobileDrawerOpen && (
-          <div className="md:hidden border-t border-border bg-card/95 backdrop-blur-xl px-4 py-4 space-y-4 shadow-xl animate-in slide-in-from-top-2 duration-150">
+          <div className="md:hidden border-t border-border bg-card px-4 py-4 space-y-4 shadow-lg">
             
             {/* Navigation links */}
             <div className="grid grid-cols-2 gap-2 text-xs">
@@ -363,7 +362,7 @@ export function HeaderNavbar() {
                 href="/"
                 className={`flex items-center gap-2 px-3 py-2 rounded-xl font-medium transition-colors ${
                   pathname === '/'
-                    ? 'bg-indigo-600 text-white font-semibold'
+                    ? 'bg-rose-600 text-white font-semibold'
                     : 'bg-muted/40 text-foreground hover:bg-card-hover'
                 }`}
               >
@@ -374,7 +373,7 @@ export function HeaderNavbar() {
                 href="/trash"
                 className={`flex items-center gap-2 px-3 py-2 rounded-xl font-medium transition-colors ${
                   pathname === '/trash'
-                    ? 'bg-indigo-600 text-white font-semibold'
+                    ? 'bg-rose-600 text-white font-semibold'
                     : 'bg-muted/40 text-foreground hover:bg-card-hover'
                 }`}
               >
@@ -384,7 +383,7 @@ export function HeaderNavbar() {
                 href="/settings"
                 className={`flex items-center gap-2 px-3 py-2 rounded-xl font-medium transition-colors ${
                   pathname === '/settings'
-                    ? 'bg-indigo-600 text-white font-semibold'
+                    ? 'bg-rose-600 text-white font-semibold'
                     : 'bg-muted/40 text-foreground hover:bg-card-hover'
                 }`}
               >
@@ -395,7 +394,7 @@ export function HeaderNavbar() {
                 href="/about"
                 className={`flex items-center gap-2 px-3 py-2 rounded-xl font-medium transition-colors ${
                   pathname === '/about'
-                    ? 'bg-indigo-600 text-white font-semibold'
+                    ? 'bg-rose-600 text-white font-semibold'
                     : 'bg-muted/40 text-foreground hover:bg-card-hover'
                 }`}
               >
@@ -412,7 +411,7 @@ export function HeaderNavbar() {
                   onClick={toggleLanguage}
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border bg-card text-xs font-semibold text-foreground shadow-xs"
                 >
-                  <Globe className="h-3.5 w-3.5 text-indigo-500" />
+                  <Globe className="h-3.5 w-3.5 text-rose-500" />
                   <span>{language === 'th' ? 'ภาษาไทย' : 'English'}</span>
                 </button>
 
@@ -428,7 +427,7 @@ export function HeaderNavbar() {
                     </>
                   ) : (
                     <>
-                      <Moon className="h-3.5 w-3.5 text-indigo-400" />
+                      <Moon className="h-3.5 w-3.5 text-rose-400" />
                       <span>{language === 'th' ? 'มืด' : 'Dark'}</span>
                     </>
                   )}
@@ -438,7 +437,7 @@ export function HeaderNavbar() {
               {/* Admin Link if available */}
               <Link
                 href="/admin"
-                className="flex items-center gap-1 text-xs text-indigo-500 hover:underline font-semibold"
+                className="flex items-center gap-1 text-xs text-rose-500 hover:underline font-semibold"
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
                 <span>Admin</span>
@@ -450,7 +449,7 @@ export function HeaderNavbar() {
               {user ? (
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 min-w-0">
-                    <div className="h-7 w-7 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                    <div className="h-7 w-7 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs font-bold shrink-0">
                       {user.email ? user.email.charAt(0).toUpperCase() : 'U'}
                     </div>
                     <span className="text-xs font-medium text-foreground truncate">{user.email}</span>
@@ -467,7 +466,7 @@ export function HeaderNavbar() {
               ) : (
                 <Link
                   href="/login"
-                  className="flex items-center justify-center gap-2 w-full py-2 rounded-xl bg-indigo-600 text-white font-semibold text-xs shadow-xs"
+                  className="flex items-center justify-center gap-2 w-full py-2 rounded-xl bg-rose-600 text-white font-semibold text-xs"
                 >
                   <LogIn className="h-4 w-4" />
                   <span>{language === 'th' ? 'เข้าสู่ระบบบัญชี' : 'Log In to Account'}</span>

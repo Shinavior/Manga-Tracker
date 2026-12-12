@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import {
-  Sparkles,
+  Bell,
   RefreshCw,
   ExternalLink,
   ChevronDown,
@@ -88,8 +88,8 @@ export function UpdateCheckWidget({
       {/* Header bar */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-card border border-border text-foreground shadow-xs">
-            <Sparkles className="h-5 w-5 text-indigo-500" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-card border border-border text-foreground">
+            <Bell className="h-5 w-5 text-rose-500" />
           </div>
           <div>
             <div className="flex items-center gap-2">
@@ -129,7 +129,7 @@ export function UpdateCheckWidget({
                   : 'border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 hover:bg-emerald-500/20'
               }`}
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <Bell className="h-3.5 w-3.5" />
               <span>{filterUpdatesOnly ? t('showAllSeries') : t('filterUpdatesOnly')}</span>
             </button>
           )}
@@ -137,7 +137,7 @@ export function UpdateCheckWidget({
           <button
             onClick={handleRunCheck}
             disabled={isRunning}
-            className="flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2 text-xs font-bold text-white shadow-md shadow-indigo-600/20 transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-50"
+            className="flex items-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-500 px-4 py-2 text-xs font-bold text-white transition-colors active:scale-95 disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${isRunning ? 'animate-spin' : ''}`} />
             <span>{isRunning ? t('checkingUpdates') : t('checkUpdatesNow')}</span>
@@ -170,7 +170,7 @@ export function UpdateCheckWidget({
         <div className="mt-4 pt-3 border-t border-border/70">
           <div className="mb-2.5 flex items-center justify-between">
             <span className="text-xs font-bold text-foreground flex items-center gap-1.5 uppercase tracking-wider">
-              <Sparkles className="h-3.5 w-3.5 text-emerald-500 dark:text-emerald-400" />
+              <Bell className="h-3.5 w-3.5 text-emerald-500 dark:text-emerald-400" />
               <span>{t('updatesFoundBadge', { count: updatedItems.length })}</span>
             </span>
           </div>
@@ -181,7 +181,7 @@ export function UpdateCheckWidget({
               return (
                 <div
                   key={item.seriesId}
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-background/50 p-2.5 transition-all hover:border-indigo-500/30 hover:bg-card shadow-xs"
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-background/50 p-2.5 transition-colors hover:border-rose-500/30 hover:bg-card"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     {matchingSeries?.coverUrl ? (
@@ -197,7 +197,7 @@ export function UpdateCheckWidget({
                       </div>
                     )}
                     <div className="min-w-0">
-                      <h4 className="truncate text-xs font-semibold text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                      <h4 className="truncate text-xs font-semibold text-foreground group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
                         {item.title}
                       </h4>
                       <p className="text-[11px] text-muted-foreground">

@@ -267,7 +267,7 @@ export default function LibraryPage() {
               }}
               className={`flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                 isSelectMode
-                  ? 'border-indigo-500 bg-indigo-600 text-white shadow-xs'
+                  ? 'border-rose-600 bg-rose-600 text-white'
                   : 'border-border bg-card text-foreground hover:bg-card-hover'
               }`}
             >
@@ -281,7 +281,7 @@ export default function LibraryPage() {
               className="flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs text-foreground hover:bg-card-hover transition-colors cursor-pointer"
               title={t('refresh')}
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin text-indigo-500' : ''}`} />
+              <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin text-rose-500' : ''}`} />
               <span>{t('refresh')}</span>
             </button>
           </div>
@@ -358,10 +358,10 @@ export default function LibraryPage() {
 
       {/* Floating Batch Action Bar (Appears when in select mode) */}
       {isSelectMode && (
-        <div className="fixed bottom-6 inset-x-0 z-40 flex justify-center px-4 animate-in slide-in-from-bottom-4 fade-in duration-200">
-          <div className="flex items-center gap-2 sm:gap-4 rounded-2xl border border-border bg-card/95 px-4 py-3 shadow-2xl backdrop-blur-xl">
+        <div className="fixed bottom-6 inset-x-0 z-40 flex justify-center px-4">
+          <div className="flex items-center gap-2 sm:gap-4 rounded-2xl border border-border bg-card px-4 py-3 shadow-xl">
             <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-foreground">
-              <span className="h-2 w-2 rounded-full bg-indigo-500 animate-ping" />
+              <span className="h-2 w-2 rounded-full bg-rose-500" />
               <span>{t('selectedCount', { count: selectedIds.size })}</span>
             </div>
 
@@ -392,7 +392,7 @@ export default function LibraryPage() {
               type="button"
               disabled={selectedIds.size === 0}
               onClick={() => setIsConfirmDeleteOpen(true)}
-              className="flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-1.5 text-xs font-semibold text-white shadow-lg shadow-rose-600/20 transition-all hover:bg-rose-500 disabled:opacity-40 disabled:cursor-not-allowed"
+              className="flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-rose-500 disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <Trash2 className="h-3.5 w-3.5" />
               <span>{t('deleteSelected')} ({selectedIds.size})</span>
@@ -415,8 +415,8 @@ export default function LibraryPage() {
 
       {/* Confirmation Modal for Bulk Delete */}
       {isConfirmDeleteOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md bg-card border border-border rounded-2xl p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+          <div className="w-full max-w-md bg-card border border-border rounded-2xl p-6 shadow-xl space-y-4">
             <div className="flex items-center gap-3 text-rose-500">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/10 border border-rose-500/20">
                 <AlertTriangle className="h-5 w-5" />
@@ -444,7 +444,7 @@ export default function LibraryPage() {
                 type="button"
                 disabled={isDeletingBatch}
                 onClick={handleExecuteBatchDelete}
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white text-xs font-semibold shadow-lg shadow-rose-600/20 transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white text-xs font-semibold transition-colors"
               >
                 {isDeletingBatch ? (
                   <>

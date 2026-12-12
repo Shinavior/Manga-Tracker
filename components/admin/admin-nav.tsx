@@ -24,7 +24,7 @@ export function AdminNav({ title, subtitle, onRefresh, loading = false }: AdminN
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-500">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-500">
               <ShieldCheck className="h-4 w-4" />
             </div>
             <h1 className="text-xl font-bold tracking-tight text-foreground">{title}</h1>
@@ -59,7 +59,7 @@ export function AdminNav({ title, subtitle, onRefresh, loading = false }: AdminN
           href="/admin"
           className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all ${
             isOverview
-              ? 'bg-indigo-600 text-white shadow-xs font-semibold'
+              ? 'bg-rose-600 text-white font-semibold'
               : 'border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-card-hover'
           }`}
         >
@@ -70,7 +70,7 @@ export function AdminNav({ title, subtitle, onRefresh, loading = false }: AdminN
           href="/admin/feedback"
           className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all ${
             isFeedback
-              ? 'bg-indigo-600 text-white shadow-xs font-semibold'
+              ? 'bg-rose-600 text-white font-semibold'
               : 'border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-card-hover'
           }`}
         >
@@ -81,7 +81,7 @@ export function AdminNav({ title, subtitle, onRefresh, loading = false }: AdminN
           href="/admin/announcements"
           className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all ${
             isAnnouncements
-              ? 'bg-indigo-600 text-white shadow-xs font-semibold'
+              ? 'bg-rose-600 text-white font-semibold'
               : 'border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-card-hover'
           }`}
         >

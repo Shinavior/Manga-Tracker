@@ -49,7 +49,7 @@ export function FilterBar({
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder={t('searchPlaceholder')}
-            className="w-full rounded-xl border border-border bg-card py-2 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground transition-all focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500/20"
+            className="w-full rounded-xl border border-border bg-card py-2 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground transition-all focus:border-rose-500 focus:outline-none focus:ring-1 focus:ring-rose-500/20"
           />
         </div>
 
@@ -60,7 +60,7 @@ export function FilterBar({
             <select
               value={sort}
               onChange={(e) => onSortChange(e.target.value)}
-              className="appearance-none rounded-xl border border-border bg-card py-2 pl-9 pr-8 text-xs font-medium text-foreground transition-all hover:bg-card-hover focus:border-indigo-500 focus:outline-none cursor-pointer"
+              className="appearance-none rounded-xl border border-border bg-card py-2 pl-9 pr-8 text-xs font-medium text-foreground transition-all hover:bg-card-hover focus:border-rose-500 focus:outline-none cursor-pointer"
             >
               <option value="updated">{t('sortUpdated')}</option>
               <option value="title">{t('sortTitle')}</option>

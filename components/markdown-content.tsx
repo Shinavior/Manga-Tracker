@@ -115,7 +115,7 @@ function renderInlineMarkdown(text: string): React.ReactNode[] {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-0.5 text-indigo-500 hover:text-indigo-600 dark:text-indigo-400 font-medium underline underline-offset-2 transition-colors"
+          className="inline-flex items-center gap-0.5 text-rose-600 hover:text-rose-700 dark:text-rose-400 font-medium underline underline-offset-2 transition-colors"
         >
           <span>{label || href}</span>
           <ExternalLink className="inline h-3 w-3 ml-0.5" />

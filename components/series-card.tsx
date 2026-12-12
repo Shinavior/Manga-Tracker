@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
@@ -12,7 +12,7 @@ import {
   X,
   AlertTriangle,
   Loader2,
-  Sparkles,
+  GitMerge,
   CheckSquare,
   Square,
   Copy,
@@ -342,18 +342,18 @@ export function SeriesCard({
           onToggleSelect();
         }
       }}
-      className={`group relative flex flex-col justify-between overflow-visible rounded-2xl border bg-card p-4 transition-all duration-200 shadow-sm ${
-        !isMergeModalOpen ? 'hover:shadow-lg hover:-translate-y-0.5' : ''
+      className={`group relative flex flex-col justify-between overflow-visible rounded-2xl border bg-card p-4 transition-all duration-200 ${
+        !isMergeModalOpen ? 'hover:shadow-md hover:-translate-y-0.5' : ''
       } ${
         isMenuOpen ? 'z-30' : ''
       } ${
         isSelectMode ? 'cursor-pointer select-none' : ''
       } ${
         isSelected
-          ? 'ring-2 ring-indigo-500 border-indigo-500 bg-indigo-500/10 dark:bg-indigo-950/20 shadow-indigo-500/10'
+          ? 'ring-2 ring-rose-500 border-rose-500 bg-rose-500/10 dark:bg-rose-950/20'
           : series.needsReview
           ? 'border-amber-500/50 bg-amber-500/[0.02] hover:border-amber-500/80'
-          : 'border-border hover:border-indigo-500/40'
+          : 'border-border hover:border-rose-500/40'
       }`}
     >
       <div>
@@ -369,11 +369,10 @@ export function SeriesCard({
                 className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
             ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center bg-indigo-500/5 p-2 text-center select-none">
-                <div className="h-8 w-8 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-bold text-sm mb-1">
+              <div className="flex h-full w-full flex-col items-center justify-center bg-muted/40 p-2 text-center select-none">
+                <div className="h-8 w-8 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-600 dark:text-rose-400 font-bold text-sm">
                   {series.title.charAt(0).toUpperCase()}
                 </div>
-                <span className="text-[9px] text-muted-foreground line-clamp-1 font-mono">Manga</span>
               </div>
             )}
 
@@ -383,8 +382,8 @@ export function SeriesCard({
                 <div
                   className={`h-5 w-5 rounded-md flex items-center justify-center transition-colors ${
                     isSelected
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'bg-black/60 text-white/70 backdrop-blur-sm border border-white/30 hover:bg-indigo-600'
+                      ? 'bg-rose-600 text-white shadow-sm'
+                      : 'bg-black/60 text-white/80 border border-white/30 hover:bg-rose-600'
                   }`}
                 >
                   {isSelected ? <CheckSquare className="h-4 w-4" /> : <Square className="h-4 w-4" />}
@@ -410,7 +409,7 @@ export function SeriesCard({
                   {/* New Update Badge */}
                   {series.hasUpdate && (
                     <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                       <span>{t('newUpdateBadge')}</span>
                     </span>
                   )}
@@ -440,7 +439,7 @@ export function SeriesCard({
                           className="fixed inset-0 z-20"
                           onClick={() => setIsMenuOpen(false)}
                         />
-                        <div className="absolute right-0 top-full z-30 mt-1 w-48 max-h-[85vh] overflow-y-auto rounded-xl border border-border bg-card p-1.5 shadow-2xl backdrop-blur-xl animate-in fade-in zoom-in-95 duration-100 divide-y divide-border/60">
+                        <div className="absolute right-0 top-full z-30 mt-1 w-48 max-h-[85vh] overflow-y-auto rounded-xl border border-border bg-card p-1.5 shadow-lg divide-y divide-border/60">
                           <div className="py-1">
                             <button
                               onClick={handleCopyLink}
@@ -494,9 +493,9 @@ export function SeriesCard({
                           <div className="py-1">
                             <button
                               onClick={handleOpenMergeModal}
-                              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/10 font-medium cursor-pointer"
+                              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 font-medium cursor-pointer"
                             >
-                              <Sparkles className="h-3.5 w-3.5 text-indigo-500" />
+                              <GitMerge className="h-3.5 w-3.5 text-rose-500" />
                               <span>{t('mergeWith')}</span>
                             </button>
                           </div>
@@ -531,7 +530,7 @@ export function SeriesCard({
                         setIsEditingTitle(false);
                       }
                     }}
-                    className="w-full rounded-lg border border-indigo-500 bg-background px-2 py-0.5 text-sm font-semibold text-foreground focus:outline-none"
+                    className="w-full rounded-lg border border-rose-500 bg-background px-2 py-0.5 text-sm font-semibold text-foreground focus:outline-none"
                     autoFocus
                   />
                   <button
@@ -559,7 +558,7 @@ export function SeriesCard({
                       setIsEditingTitle(true);
                     }
                   }}
-                  className="font-bold text-foreground text-sm leading-snug line-clamp-2 min-h-[2.5rem] hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+                  className="font-bold text-foreground text-sm leading-snug line-clamp-2 min-h-[2.5rem] hover:text-rose-600 dark:hover:text-rose-400 transition-colors cursor-pointer"
                   title={isSelectMode ? '' : t('editTitle')}
                 >
                   {series.title}
@@ -608,7 +607,7 @@ export function SeriesCard({
           <button
             onClick={handleContinue}
             disabled={!series.currentChapter?.url}
-            className="flex-1 h-9 flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 py-2 text-xs font-semibold text-white shadow-xs transition-all active:scale-95 disabled:opacity-40 cursor-pointer"
+            className="flex-1 h-9 flex items-center justify-center gap-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 py-2 text-xs font-semibold text-white transition-colors active:scale-95 disabled:opacity-40 cursor-pointer"
           >
             <span>{t('continueReading')}</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -626,7 +625,7 @@ export function SeriesCard({
           >
             {isLoadingNext ? (
               <>
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-indigo-500" />
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-rose-500" />
                 <span>{t('checkingNext')}</span>
               </>
             ) : nextFeedback ? (
@@ -644,19 +643,19 @@ export function SeriesCard({
       {/* Merge Series Dialog Modal (Portaled to document.body to avoid parent card transform flicker) */}
       {isMergeModalOpen && mounted && createPortal(
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
           onClick={(e) => {
             e.stopPropagation();
             setIsMergeModalOpen(false);
           }}
         >
           <div
-            className="w-full max-w-md bg-card border border-border rounded-2xl p-6 shadow-2xl space-y-4 text-left"
+            className="w-full max-w-md bg-card border border-border rounded-2xl p-6 shadow-xl space-y-4 text-left"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-border pb-3">
               <h3 className="text-base font-bold text-foreground flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-indigo-500" />
+                <GitMerge className="w-4 h-4 text-rose-500" />
                 {t('mergeTitle')}
               </h3>
               <button
@@ -678,7 +677,7 @@ export function SeriesCard({
                 <div className="space-y-3">
                   {mergeSuggestions.length > 0 && (
                     <div className="space-y-1.5">
-                      <div className="text-[11px] font-semibold text-indigo-500">
+                      <div className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">
                         {t('suggestedMatches')}
                       </div>
                       <div className="space-y-2 max-h-36 overflow-y-auto pr-1">
@@ -687,8 +686,8 @@ export function SeriesCard({
                             key={sug.id}
                             className={`flex items-center gap-3 p-2.5 rounded-xl border cursor-pointer transition-all ${
                               selectedMergeId === sug.id
-                                ? 'bg-indigo-500/10 border-indigo-500 text-foreground'
-                                : 'bg-background border-border text-muted-foreground hover:border-indigo-500/30'
+                                ? 'bg-rose-500/10 border-rose-500 text-foreground'
+                                : 'bg-background border-border text-muted-foreground hover:border-rose-500/30'
                             }`}
                           >
                             <input
@@ -697,7 +696,7 @@ export function SeriesCard({
                               value={sug.id}
                               checked={selectedMergeId === sug.id}
                               onChange={() => setSelectedMergeId(sug.id)}
-                              className="text-indigo-600 focus:ring-indigo-500"
+                              className="text-rose-600 focus:ring-rose-500 accent-rose-600"
                             />
                             {sug.coverUrl && (
                               <img
@@ -727,7 +726,7 @@ export function SeriesCard({
                       <select
                         value={selectedMergeId}
                         onChange={(e) => setSelectedMergeId(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl bg-background border border-border text-foreground text-xs focus:outline-none focus:border-indigo-500"
+                        className="w-full px-3 py-2 rounded-xl bg-background border border-border text-foreground text-xs focus:outline-none focus:border-rose-500"
                       >
                         <option value="" disabled>-- {t('selectTargetSeries')} --</option>
                         {allSeriesOptions.map((s) => (
@@ -754,7 +753,7 @@ export function SeriesCard({
                 type="button"
                 onClick={handleExecuteMerge}
                 disabled={!selectedMergeId || isMerging}
-                className="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-semibold shadow-lg shadow-indigo-600/20 transition-colors cursor-pointer"
+                className="flex-1 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white text-xs font-semibold transition-colors cursor-pointer"
               >
                 {isMerging ? t('merging') : t('mergeButton')}
               </button>

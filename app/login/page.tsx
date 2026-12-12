@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
-import { BookOpen, Mail, ArrowRight, Loader2, Sparkles, CheckCircle2, AlertCircle, Zap } from 'lucide-react';
+import { BookOpen, Mail, ArrowRight, Loader2, Info, CheckCircle2, AlertCircle, Zap } from 'lucide-react';
 import { usePreferences } from '@/lib/preferences-context';
 
 function LoginForm() {
@@ -121,7 +121,7 @@ function LoginForm() {
       <div className="w-full max-w-md space-y-6">
         {/* App Logo & Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/20">
+          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-600 text-white">
             <BookOpen className="h-6 w-6" />
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-foreground">
@@ -137,7 +137,7 @@ function LoginForm() {
           {!isConfigured && (
             <div className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-3.5 text-xs text-amber-700 dark:text-amber-300 space-y-1.5">
               <div className="flex items-center gap-1.5 font-semibold">
-                <Sparkles className="h-4 w-4 shrink-0 text-amber-500" />
+                <Info className="h-4 w-4 shrink-0 text-amber-500" />
                 <span>โหมดผู้ใช้งานเดี่ยว (Single-User Mode)</span>
               </div>
               <p className="text-[11px] leading-relaxed text-amber-800/80 dark:text-amber-200/80">
@@ -164,7 +164,7 @@ function LoginForm() {
               <button
                 type="button"
                 onClick={() => setMagicSent(false)}
-                className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline pt-2 cursor-pointer"
+                className="text-xs text-rose-600 dark:text-rose-400 hover:underline pt-2 cursor-pointer"
               >
                 Use another email address
               </button>
@@ -182,10 +182,10 @@ function LoginForm() {
               <button
                 type="button"
                 onClick={() => handleQuickDemoLogin('demo@mangatracker.app', 'Demo Reader')}
-                className="w-full h-11 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:opacity-95 text-white text-sm font-semibold transition-all cursor-pointer shadow-md shadow-indigo-500/20 active:scale-[0.99]"
+                className="w-full h-11 flex items-center justify-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold transition-colors cursor-pointer active:scale-[0.99]"
               >
                 <Zap className="h-4 w-4 fill-amber-300 text-amber-300" />
-                <span>⚡ เข้าสู่ระบบแบบด่วน (One-Click Demo)</span>
+                <span>เข้าสู่ระบบแบบด่วน (One-Click Demo)</span>
               </button>
 
               <div className="relative flex items-center justify-center">
@@ -249,7 +249,7 @@ function LoginForm() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full h-11 pl-10 pr-4 rounded-xl bg-background border border-border text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:border-indigo-500 transition-colors"
+                      className="w-full h-11 pl-10 pr-4 rounded-xl bg-background border border-border text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:border-rose-500 transition-colors"
                     />
                   </div>
                 </div>
@@ -257,7 +257,7 @@ function LoginForm() {
                 <button
                   type="submit"
                   disabled={isLoading || isGoogleLoading || !email.trim()}
-                  className="w-full h-11 flex items-center justify-center gap-2 rounded-xl bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-white text-white dark:text-slate-900 text-sm font-semibold transition-all shadow-xs disabled:opacity-50 cursor-pointer"
+                  className="w-full h-11 flex items-center justify-center gap-2 rounded-xl bg-foreground hover:opacity-90 text-background text-sm font-semibold transition-opacity disabled:opacity-50 cursor-pointer"
                 >
                   {isLoading ? (
                     <>
